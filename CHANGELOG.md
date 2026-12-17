@@ -1,5 +1,16 @@
 # Changelog — TDT Studio
 
+## v1.13.0
+- **Calculadora de Nota por RA** (`calculadora-notas`): sustituye la media ponderada por créditos ECTS por una calculadora organizada en Resultados de Aprendizaje (RA).
+  - Cada RA tiene su propio porcentaje sobre la nota final y actividades con nombre, nota (0-10) y porcentaje dentro del RA.
+  - Botones `+ Añadir RA` y `+ Añadir actividad`; la nota de cada RA y la nota media entre todos los RA se actualizan en vivo al cambiar notas o porcentajes.
+  - Validaciones de nota (0-10) y porcentajes (0-100, > 0), avisos cuando los porcentajes no suman 100% y cálculo normalizado sobre lo introducido.
+  - Simulador adaptado a porcentaje restante y nota objetivo; ejemplo con 3 RA y limpieza coherente.
+  - Documentación de la herramienta, hub, README y changelog actualizados.
+- **Diccionario del hub**: pestaña rediseñada con cabecera propia, resumen de módulos con contadores reales, tarjetas numeradas con etiqueta de asignatura, botón de copia con feedback y bloques de código con cabecera de archivo/lenguaje.
+  - Corregido el HTML mal cerrado que anidaba tarjetas (a partir del snippet 31) y dejaba recursos y documentación ocultos en la vista de herramientas.
+  - Todos los contadores del diccionario (pestaña, cabecera, resumen y documentación) se calculan dinámicamente desde los 60 snippets reales del DOM para evitar descuadres.
+
 ## v1.12.0
 - **Rediseño visual unificado**: nuevo `assets/theme.css` (tema oscuro, scrollbars, foco, estilos de documentación) y `assets/common.js` (`copiarAlPortapapeles`, `copiarConFeedback`, `avisarBoton`, `descargarTexto`). Las 19 páginas usan ya estos recursos compartidos.
 - **Hub**: barra de búsqueda + carrusel de categorías con flechas accesibles fuera del scroll, scroll arrastrable con ratón/táctil, atajos `/` y `Esc`, tarjetas con enlace completo, etiquetas de categoría consistentes, fix de emojis/textos corruptos y colisión ruta/CTA, sección `#documentacion` con 6 tarjetas y contador de operativas.
