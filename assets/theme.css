@@ -125,6 +125,38 @@ textarea::-webkit-scrollbar-thumb:hover,
     background: #3f3f46;
 }
 
+/* Tarjetas y bloques de código del diccionario del hub */
+.dic-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.45), transparent);
+    opacity: 0.35;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.dic-card:hover::before {
+    opacity: 1;
+}
+
+.dic-pre {
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f46 transparent;
+    tab-size: 4;
+}
+
+.dic-chip {
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.dic-chip[aria-pressed="true"] {
+    background-color: rgba(16, 185, 129, 0.15);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34d399;
+}
+
 /* Resaltado de coincidencias en el validador regex */
 mark {
     background: rgba(16, 185, 129, 0.35);

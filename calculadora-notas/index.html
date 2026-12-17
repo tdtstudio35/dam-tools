@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Calculadora de Nota Media Ponderada — TDT Studio</title>
-    <meta name="description" content="Calcula tu media final del ciclo DAM/DAW ponderando módulos por créditos ECTS. Incluye simulador de nota necesaria.">
+    <title>Calculadora de Nota por RA — TDT Studio</title>
+    <meta name="description" content="Calcula la nota de cada Resultado de Aprendizaje (RA) ponderando actividades por porcentaje y obtén la nota media final entre todos los RA.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,43 +55,32 @@
         <main class="max-w-3xl w-full flex-1 min-w-0 py-8 sm:py-10 fade-in">
             <div class="mb-6 space-y-2">
                 <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider font-semibold">// Utilidad Académica</span>
-                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de Nota Media Ponderada</h1>
-                <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">Añade tus módulos con nota y créditos/ponderación. Calcula la media final y simula la nota necesaria para aprobar.</p>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Calculadora de Nota por RA</h1>
+                <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">Añade tus Resultados de Aprendizaje (RA) con su porcentaje y las actividades con nota y porcentaje. Calcula la nota de cada RA y la nota media entre todos los RA al instante.</p>
             </div>
 
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-5">
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="cargarEjemplo()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg border border-zinc-700 transition">Cargar ejemplo DAM</button>
-                    <button onclick="limpiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg border border-zinc-700 transition">Limpiar</button>
+                    <button type="button" onclick="cargarEjemplo()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg border border-zinc-700 transition">Cargar ejemplo</button>
+                    <button type="button" onclick="limpiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-2 rounded-lg border border-zinc-700 transition">Limpiar</button>
                 </div>
 
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="text-zinc-400 font-mono text-xs border-b border-zinc-800">
-                                <th class="text-left py-2">Módulo</th>
-                                <th class="text-left py-2">Nota (0-10)</th>
-                                <th class="text-left py-2">Peso/Créditos</th>
-                                <th></th>
-                            </tr>
-                        </thead>
-                        <tbody id="filas"></tbody>
-                    </table>
-                </div>
+                <div id="rasContainer" class="space-y-4"></div>
 
-                <button onclick="agregarFila()" class="w-full font-mono text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 px-4 py-2.5 rounded-xl transition font-semibold">+ Añadir módulo</button>
+                <button type="button" onclick="agregarRA()" class="w-full font-mono text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 px-4 py-2.5 rounded-xl transition font-semibold">+ Añadir RA</button>
 
                 <div class="grid sm:grid-cols-2 gap-4 pt-2">
                     <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4">
-                        <p class="font-mono text-[11px] text-zinc-400 uppercase mb-1">Media ponderada</p>
+                        <p class="font-mono text-[11px] text-zinc-400 uppercase mb-1">Nota media entre RA</p>
                         <p id="media" aria-live="polite" class="text-3xl font-extrabold text-white">—</p>
                         <p id="estado" aria-live="polite" class="text-xs text-zinc-400 mt-1"></p>
+                        <p id="porcentajeTotal" class="text-[11px] font-mono text-zinc-500 mt-2"></p>
                     </div>
                     <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
                         <p class="font-mono text-[11px] text-zinc-400 uppercase">Simulador</p>
                         <div class="flex gap-2">
-                            <input id="pesoRestante" type="number" step="0.1" min="0" inputmode="decimal" aria-label="Peso o créditos restantes" placeholder="Peso restante" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
-                            <input id="mediaObjetivo" type="number" step="0.1" min="0" max="10" inputmode="decimal" aria-label="Media objetivo (0 a 10)" placeholder="Media objetivo" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                            <input id="pesoRestante" type="number" step="0.1" min="0" max="100" inputmode="decimal" aria-label="Porcentaje restante" placeholder="% restante" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                            <input id="mediaObjetivo" type="number" step="0.1" min="0" max="10" inputmode="decimal" aria-label="Nota objetivo (0 a 10)" placeholder="Nota objetivo" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
                         </div>
                         <button type="button" onclick="simular()" class="w-full font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-3 py-2 rounded-lg border border-zinc-700 transition">Calcular nota necesaria</button>
                         <p id="simResult" aria-live="polite" class="text-xs text-zinc-300 font-mono min-h-[16px]"></p>
@@ -103,38 +92,43 @@
             <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
                 <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
                     <span class="font-mono text-xs text-emerald-400">//</span>
-                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Calculadora de Nota Media Ponderada</h2>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Calculadora de Nota por RA</h2>
                 </div>
                 <div class="grid gap-4 sm:grid-cols-2">
                     <article class="docs-card">
                         <h3>🧭 Cómo se usa</h3>
                         <ol class="space-y-1.5">
-                            <li><span class="docs-step">1</span> Escribe el nombre del módulo, su nota (0 a 10) y su peso o créditos ECTS.</li>
-                            <li><span class="docs-step">2</span> Añade tantos módulos como necesites con <code>+ Añadir módulo</code>. La media se recalcula automáticamente.</li>
-                            <li><span class="docs-step">3</span> Para simular, indica el peso que falta por evaluar y la media objetivo; pulsa <code>Calcular nota necesaria</code>.</li>
+                            <li><span class="docs-step">1</span> Cada bloque representa un <strong>RA</strong> (Resultado de Aprendizaje). Indica su <strong>porcentaje</strong> sobre la nota final del módulo.</li>
+                            <li><span class="docs-step">2</span> Dentro del RA añade actividades con su <strong>nombre</strong>, <strong>nota</strong> (0 a 10) y <strong>porcentaje</strong> dentro de ese RA con <code>+ Añadir actividad</code>.</li>
+                            <li><span class="docs-step">3</span> Pulsa <code>+ Añadir RA</code> para crear más RA. Tanto la nota de cada RA como la nota media entre todos los RA se recalculan automáticamente al cambiar cualquier nota o porcentaje.</li>
+                            <li><span class="docs-step">4</span> Opcionalmente, usa el simulador para saber qué nota necesitas en el porcentaje que queda por evaluar.</li>
                         </ol>
                     </article>
                     <article class="docs-card">
-                        <h3>🧮 Fórmula de la media</h3>
-                        <p>La media ponderada es:</p>
-                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">media = Σ(nota × peso) / Σ(peso)</pre>
-                        <p class="mt-2">Un módulo con peso 8 cuenta el doble que uno con peso 4. Si todos los pesos son iguales, la media es la media aritmética simple.</p>
+                        <h3>🧮 Fórmulas</h3>
+                        <p>La nota de cada RA pondera sus actividades por porcentaje:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">notaRA = Σ(notaActividad × %Actividad) / Σ(%Actividad)</pre>
+                        <p class="mt-2">La nota media entre todos los RA pondera la nota de cada RA por su porcentaje:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">mediaRA = Σ(notaRA × %RA) / Σ(%RA)</pre>
+                        <p class="mt-2">Lo ideal es que los porcentajes de las actividades de un RA sumen 100% y que los porcentajes de todos los RA sumen 100% (la calculadora avisa si no es así).</p>
                     </article>
                     <article class="docs-card">
                         <h3>🎯 Simulador de nota necesaria</h3>
-                        <p>Con la suma actual <code>Σ(nota × peso)</code> y el peso restante, calcula la nota que necesitarías en la parte pendiente para alcanzar la media objetivo:</p>
-                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">nota = (objetivo × (pesoActual + pesoRestante) - Σ(nota × peso)) / pesoRestante</pre>
+                        <p>Con la suma ponderada actual <code>Σ(notaRA × %RA)</code> y el porcentaje restante, calcula la nota que necesitarías en la parte pendiente para alcanzar la nota objetivo:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">nota = (objetivo × (%RA + %restante) - Σ(notaRA × %RA)) / %restante</pre>
                         <ul class="mt-2 space-y-1">
-                            <li>Si el resultado supera 10, avisa de que es imposible con ese peso.</li>
+                            <li>Si el resultado supera 10, avisa de que es imposible con ese porcentaje.</li>
                             <li>Si es menor que 0, ya alcanzas el objetivo sin necesidad de nota adicional.</li>
                         </ul>
                     </article>
                     <article class="docs-card">
                         <h3>✅ Validaciones y notas</h3>
                         <ul class="space-y-1">
-                            <li>Solo se tienen en cuenta filas con nota entre 0 y 10 y peso mayor que 0.</li>
-                            <li><code>Cargar ejemplo DAM</code> rellena cinco módulos de muestra; <code>Limpiar</code> vacía la tabla y el simulador.</li>
-                            <li>Los cálculos son locales y orientativos: confirma siempre las reglas de ponderación de tu centro.</li>
+                            <li>Solo se tienen en cuenta filas con nota entre 0 y 10 y porcentaje mayor que 0 y hasta 100.</li>
+                            <li>Si los porcentajes de las actividades de un RA no suman 100%, se avisa y la nota del RA se normaliza sobre lo introducido.</li>
+                            <li>Si los porcentajes de los RA no suman 100%, se avisa y la media se normaliza sobre los RA con nota y porcentaje.</li>
+                            <li><code>Cargar ejemplo</code> rellena tres RA de muestra; <code>Limpiar</code> deja un RA vacío y reinicia el simulador.</li>
+                            <li>Los cálculos son locales y orientativos: confirma siempre las reglas de evaluación de tu centro.</li>
                         </ul>
                     </article>
                 </div>
@@ -169,7 +163,8 @@
     </footer>
 
     <script>
-        let contador = 0;
+        let contadorRA = 0;
+        let contadorActividad = 0;
 
         function crearInput(clase, tipo, valor, ariaLabel, extraAttrs) {
             const input = document.createElement('input');
@@ -183,93 +178,282 @@
             return input;
         }
 
-        function agregarFila(nombre = '', nota = '', peso = '') {
-            contador++;
-            const id = contador;
+        function formatearPorcentaje(valor) {
+            return String(Math.round(valor * 100) / 100);
+        }
+
+        function renumerarRAs() {
+            const bloques = document.querySelectorAll('.ra-bloque');
+            bloques.forEach((bloque, i) => {
+                const n = i + 1;
+                bloque.dataset.raId = String(n);
+                bloque.setAttribute('aria-label', 'RA ' + n);
+                bloque.querySelector('.ra-etiqueta').textContent = 'RA ' + n;
+                bloque.querySelector('.ra-porcentaje').setAttribute('aria-label', 'Porcentaje del RA ' + n + ' sobre la nota final');
+                const btnRA = bloque.querySelector('.ra-eliminar');
+                btnRA.title = 'Eliminar RA ' + n;
+                btnRA.setAttribute('aria-label', 'Eliminar RA ' + n);
+                bloque.querySelectorAll('.actividad-fila').forEach((fila) => {
+                    fila.querySelector('.mod-nombre').setAttribute('aria-label', 'Nombre de la actividad (RA ' + n + ')');
+                    fila.querySelector('.mod-nota').setAttribute('aria-label', 'Nota de la actividad (RA ' + n + ', 0 a 10)');
+                    fila.querySelector('.mod-porcentaje').setAttribute('aria-label', 'Porcentaje de la actividad (RA ' + n + ')');
+                });
+            });
+        }
+
+        function agregarRA(porcentaje = '', conFilaInicial = true) {
+            contadorRA++;
+            const bloque = document.createElement('div');
+            bloque.className = 'ra-bloque bg-zinc-950/70 border border-zinc-800 rounded-xl p-4 space-y-3';
+            bloque.dataset.raId = String(contadorRA);
+
+            const cabecera = document.createElement('div');
+            cabecera.className = 'flex flex-wrap items-center justify-between gap-3';
+
+            const grupoIzq = document.createElement('div');
+            grupoIzq.className = 'flex flex-wrap items-center gap-2.5';
+
+            const etiqueta = document.createElement('span');
+            etiqueta.className = 'ra-etiqueta font-mono text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-1 rounded-lg font-semibold';
+            etiqueta.textContent = 'RA ' + contadorRA;
+
+            const labelPct = document.createElement('label');
+            labelPct.className = 'font-mono text-[11px] text-zinc-400';
+            labelPct.textContent = 'Porcentaje del RA';
+
+            const inputPct = crearInput(
+                'ra-porcentaje w-20 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'number', porcentaje, 'Porcentaje del RA ' + contadorRA + ' sobre la nota final',
+                { step: '0.1', min: '0', max: '100', inputmode: 'decimal', placeholder: '0' }
+            );
+            inputPct.addEventListener('input', calcular);
+
+            const simboloPct = document.createElement('span');
+            simboloPct.className = 'font-mono text-xs text-zinc-400';
+            simboloPct.textContent = '%';
+            grupoIzq.append(etiqueta, labelPct, inputPct, simboloPct);
+
+            const grupoDer = document.createElement('div');
+            grupoDer.className = 'flex items-center gap-3 ml-auto';
+
+            const cajaNota = document.createElement('div');
+            cajaNota.className = 'text-right';
+            const tituloNota = document.createElement('p');
+            tituloNota.className = 'font-mono text-[10px] uppercase tracking-wider text-zinc-500';
+            tituloNota.textContent = 'Nota del RA';
+            const notaTotal = document.createElement('p');
+            notaTotal.className = 'ra-nota-total text-lg font-extrabold text-white font-mono leading-tight';
+            notaTotal.textContent = '—';
+            cajaNota.append(tituloNota, notaTotal);
+
+            const btnEliminarRA = document.createElement('button');
+            btnEliminarRA.type = 'button';
+            btnEliminarRA.className = 'ra-eliminar text-rose-400 hover:text-rose-300 font-mono text-xs border border-zinc-800 hover:border-rose-500/40 rounded-lg px-2 py-1 transition';
+            btnEliminarRA.title = 'Eliminar RA ' + contadorRA;
+            btnEliminarRA.setAttribute('aria-label', 'Eliminar RA ' + contadorRA);
+            btnEliminarRA.textContent = '✕';
+            btnEliminarRA.addEventListener('click', () => {
+                bloque.remove();
+                renumerarRAs();
+                calcular();
+            });
+            grupoDer.append(cajaNota, btnEliminarRA);
+
+            cabecera.append(grupoIzq, grupoDer);
+
+            const tablaWrap = document.createElement('div');
+            tablaWrap.className = 'overflow-x-auto';
+            const tabla = document.createElement('table');
+            tabla.className = 'w-full text-sm';
+            const thead = document.createElement('thead');
+            const trHead = document.createElement('tr');
+            trHead.className = 'text-zinc-400 font-mono text-[11px] border-b border-zinc-800';
+            [
+                { texto: 'Nombre de la actividad', clase: 'text-left py-1.5' },
+                { texto: 'Nota (0-10)', clase: 'text-left py-1.5 w-24' },
+                { texto: 'Porcentaje (%)', clase: 'text-left py-1.5 w-28' },
+                { texto: '', clase: 'w-8' }
+            ].forEach((c) => {
+                const th = document.createElement('th');
+                th.className = c.clase;
+                th.textContent = c.texto;
+                trHead.appendChild(th);
+            });
+            thead.appendChild(trHead);
+            const tbody = document.createElement('tbody');
+            tbody.className = 'ra-filas';
+            tabla.append(thead, tbody);
+            tablaWrap.appendChild(tabla);
+
+            const pie = document.createElement('div');
+            pie.className = 'flex flex-wrap items-center justify-between gap-2';
+            const btnAgregarActividad = document.createElement('button');
+            btnAgregarActividad.type = 'button';
+            btnAgregarActividad.className = 'ra-agregar-actividad font-mono text-[11px] bg-zinc-900 hover:bg-zinc-800 text-emerald-400 border border-zinc-800 hover:border-emerald-500/40 px-3 py-1.5 rounded-lg transition';
+            btnAgregarActividad.textContent = '+ Añadir actividad';
+            btnAgregarActividad.addEventListener('click', () => agregarActividad(bloque));
+            const estadoRA = document.createElement('p');
+            estadoRA.className = 'ra-estado font-mono text-[11px] text-zinc-500';
+            pie.append(btnAgregarActividad, estadoRA);
+
+            bloque.append(cabecera, tablaWrap, pie);
+            document.getElementById('rasContainer').appendChild(bloque);
+            renumerarRAs();
+            if (conFilaInicial) agregarActividad(bloque);
+            calcular();
+            return bloque;
+        }
+
+        function agregarActividad(bloque, nombre = '', nota = '', porcentaje = '') {
+            contadorActividad++;
+            const etiquetaRA = 'RA ' + bloque.dataset.raId;
+            const tbody = bloque.querySelector('.ra-filas');
             const tr = document.createElement('tr');
-            tr.className = 'border-b border-zinc-800/50';
+            tr.className = 'actividad-fila border-b border-zinc-800/40';
 
             const tdNombre = document.createElement('td');
             tdNombre.className = 'py-2 pr-2';
             const inputNombre = crearInput(
-                'mod-nombre w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
-                'text', nombre, 'Nombre del módulo', { placeholder: 'Módulo', autocomplete: 'off' }
+                'mod-nombre w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'text', nombre, 'Nombre de la actividad (' + etiquetaRA + ')',
+                { placeholder: 'Nombre de la actividad...', autocomplete: 'off' }
             );
-            inputNombre.dataset.id = id;
+            inputNombre.dataset.id = contadorActividad;
             inputNombre.addEventListener('input', calcular);
             tdNombre.appendChild(inputNombre);
 
             const tdNota = document.createElement('td');
             tdNota.className = 'py-2 pr-2';
             const inputNota = crearInput(
-                'mod-nota w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
-                'number', nota, 'Nota del módulo (0 a 10)', { step: '0.1', min: '0', max: '10', inputmode: 'decimal', placeholder: '0-10' }
+                'mod-nota w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'number', nota, 'Nota de la actividad (' + etiquetaRA + ', 0 a 10)',
+                { step: '0.1', min: '0', max: '10', inputmode: 'decimal', placeholder: '0-10' }
             );
-            inputNota.dataset.id = id;
+            inputNota.dataset.id = contadorActividad;
             inputNota.addEventListener('input', calcular);
             tdNota.appendChild(inputNota);
 
-            const tdPeso = document.createElement('td');
-            tdPeso.className = 'py-2 pr-2';
-            const inputPeso = crearInput(
-                'mod-peso w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
-                'number', peso, 'Peso o créditos del módulo', { step: '0.1', min: '0', inputmode: 'decimal', placeholder: 'Créditos' }
+            const tdPorcentaje = document.createElement('td');
+            tdPorcentaje.className = 'py-2 pr-2';
+            const inputPorcentaje = crearInput(
+                'mod-porcentaje w-full bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'number', porcentaje, 'Porcentaje de la actividad (' + etiquetaRA + ')',
+                { step: '0.1', min: '0', max: '100', inputmode: 'decimal', placeholder: '%' }
             );
-            inputPeso.dataset.id = id;
-            inputPeso.addEventListener('input', calcular);
-            tdPeso.appendChild(inputPeso);
+            inputPorcentaje.dataset.id = contadorActividad;
+            inputPorcentaje.addEventListener('input', calcular);
+            tdPorcentaje.appendChild(inputPorcentaje);
 
             const tdAccion = document.createElement('td');
             tdAccion.className = 'py-2';
             const btnEliminar = document.createElement('button');
             btnEliminar.type = 'button';
             btnEliminar.className = 'text-rose-400 hover:text-rose-300 font-mono text-xs px-1';
-            btnEliminar.title = 'Eliminar módulo';
-            btnEliminar.setAttribute('aria-label', 'Eliminar módulo');
+            btnEliminar.title = 'Eliminar actividad';
+            btnEliminar.setAttribute('aria-label', 'Eliminar actividad (' + etiquetaRA + ')');
             btnEliminar.textContent = '✕';
-            btnEliminar.addEventListener('click', () => eliminarFila(btnEliminar));
+            btnEliminar.addEventListener('click', () => {
+                tr.remove();
+                calcular();
+            });
             tdAccion.appendChild(btnEliminar);
 
-            tr.append(tdNombre, tdNota, tdPeso, tdAccion);
-            document.getElementById('filas').appendChild(tr);
+            tr.append(tdNombre, tdNota, tdPorcentaje, tdAccion);
+            tbody.appendChild(tr);
             calcular();
-        }
-
-        function eliminarFila(btn) {
-            btn.closest('tr').remove();
-            calcular();
-        }
-
-        function recogerDatos() {
-            const notas = document.querySelectorAll('.mod-nota');
-            const pesos = document.querySelectorAll('.mod-peso');
-            let sumNP = 0;
-            let sumP = 0;
-            let hayInvalidos = false;
-            notas.forEach((n, i) => {
-                const notaTexto = n.value.trim();
-                const pesoTexto = pesos[i].value.trim();
-                const nota = parseFloat(notaTexto);
-                const peso = parseFloat(pesoTexto);
-                if (notaTexto !== '' && (isNaN(nota) || nota < 0 || nota > 10)) hayInvalidos = true;
-                if (pesoTexto !== '' && (isNaN(peso) || peso < 0)) hayInvalidos = true;
-                if (!isNaN(nota) && !isNaN(peso) && peso > 0 && nota >= 0 && nota <= 10) {
-                    sumNP += nota * peso;
-                    sumP += peso;
-                }
-            });
-            return { sumNP, sumP, hayInvalidos };
         }
 
         function calcular() {
-            const { sumNP, sumP, hayInvalidos } = recogerDatos();
+            const bloques = document.querySelectorAll('.ra-bloque');
+            let sumNPR = 0;
+            let sumPctRA = 0;
+            let hayInvalidos = false;
+            let faltanPorcentajesRA = false;
+
+            bloques.forEach((bloque) => {
+                const filas = bloque.querySelectorAll('.actividad-fila');
+                let sumNP = 0;
+                let sumPctAct = 0;
+                let hayActividadesValidas = false;
+                let raInvalido = false;
+
+                filas.forEach((fila) => {
+                    const notaTexto = fila.querySelector('.mod-nota').value.trim();
+                    const pctTexto = fila.querySelector('.mod-porcentaje').value.trim();
+                    const nota = parseFloat(notaTexto);
+                    const pct = parseFloat(pctTexto);
+                    if (notaTexto !== '' && (isNaN(nota) || nota < 0 || nota > 10)) raInvalido = true;
+                    if (pctTexto !== '' && (isNaN(pct) || pct <= 0 || pct > 100)) raInvalido = true;
+                    if (notaTexto !== '' && pctTexto !== '' && !isNaN(nota) && !isNaN(pct) &&
+                        nota >= 0 && nota <= 10 && pct > 0 && pct <= 100) {
+                        sumNP += nota * pct;
+                        sumPctAct += pct;
+                        hayActividadesValidas = true;
+                    }
+                });
+
+                const notaRA = hayActividadesValidas && sumPctAct > 0 ? sumNP / sumPctAct : null;
+                const notaTotalEl = bloque.querySelector('.ra-nota-total');
+                notaTotalEl.textContent = notaRA !== null ? notaRA.toFixed(2) : '—';
+                notaTotalEl.className = 'ra-nota-total text-lg font-extrabold font-mono leading-tight ' + (notaRA !== null ? 'text-white' : 'text-zinc-500');
+
+                const pctRAInput = bloque.querySelector('.ra-porcentaje');
+                const pctRATexto = pctRAInput.value.trim();
+                const pctRA = parseFloat(pctRATexto);
+                let raPctInvalido = false;
+                if (pctRATexto !== '' && (isNaN(pctRA) || pctRA <= 0 || pctRA > 100)) {
+                    raPctInvalido = true;
+                    raInvalido = true;
+                }
+                let raFaltaPct = false;
+                if (notaRA !== null) {
+                    if (pctRATexto === '') {
+                        raFaltaPct = true;
+                        faltanPorcentajesRA = true;
+                    } else if (!raPctInvalido) {
+                        sumNPR += notaRA * pctRA;
+                        sumPctRA += pctRA;
+                    }
+                }
+                if (raInvalido) hayInvalidos = true;
+
+                const estadoRA = bloque.querySelector('.ra-estado');
+                let estadoTexto = '';
+                let estadoClase = 'ra-estado font-mono text-[11px] text-zinc-500';
+                if (raInvalido) {
+                    estadoTexto = '⚠ Revisa notas (0-10) y porcentajes (0-100, > 0)';
+                    estadoClase = 'ra-estado font-mono text-[11px] text-amber-400';
+                } else if (raFaltaPct) {
+                    estadoTexto = '⚠ Indica el porcentaje de este RA';
+                    estadoClase = 'ra-estado font-mono text-[11px] text-amber-400';
+                } else if (hayActividadesValidas) {
+                    if (Math.abs(sumPctAct - 100) > 0.01) {
+                        estadoTexto = 'Porcentaje de actividades: ' + formatearPorcentaje(sumPctAct) + '% (debería sumar 100%)';
+                        estadoClase = 'ra-estado font-mono text-[11px] text-amber-400';
+                    } else {
+                        estadoTexto = 'Porcentaje de actividades: 100% ✓';
+                        estadoClase = 'ra-estado font-mono text-[11px] text-emerald-400';
+                    }
+                } else {
+                    estadoTexto = 'Sin actividades con nota';
+                }
+                estadoRA.textContent = estadoTexto;
+                estadoRA.className = estadoClase;
+            });
+
             const mediaEl = document.getElementById('media');
             const estadoEl = document.getElementById('estado');
-            if (sumP > 0) {
-                const media = sumNP / sumP;
+            const porcentajeTotalEl = document.getElementById('porcentajeTotal');
+
+            if (sumPctRA > 0) {
+                const media = sumNPR / sumPctRA;
                 mediaEl.textContent = media.toFixed(2);
+                mediaEl.className = 'text-3xl font-extrabold ' + (media >= 5 ? 'text-emerald-400' : 'text-rose-400');
                 if (hayInvalidos) {
-                    estadoEl.textContent = '⚠ Revisa valores fuera de rango (nota 0-10, peso > 0)';
+                    estadoEl.textContent = '⚠ Revisa valores fuera de rango';
+                    estadoEl.className = 'text-xs text-amber-400 mt-1';
+                } else if (faltanPorcentajesRA) {
+                    estadoEl.textContent = '⚠ Hay RA sin porcentaje asignado';
                     estadoEl.className = 'text-xs text-amber-400 mt-1';
                 } else {
                     estadoEl.textContent = media >= 5 ? '✅ Aprobado' : '❌ Suspenso';
@@ -277,23 +461,55 @@
                 }
             } else {
                 mediaEl.textContent = '—';
-                estadoEl.textContent = hayInvalidos ? '⚠ Revisa notas (0-10) y pesos (>0)' : 'Introduce notas y pesos';
-                estadoEl.className = hayInvalidos ? 'text-xs text-amber-400 mt-1' : 'text-xs text-zinc-400 mt-1';
+                mediaEl.className = 'text-3xl font-extrabold text-white';
+                if (hayInvalidos) {
+                    estadoEl.textContent = '⚠ Revisa notas (0-10) y porcentajes (0-100, > 0)';
+                    estadoEl.className = 'text-xs text-amber-400 mt-1';
+                } else if (faltanPorcentajesRA) {
+                    estadoEl.textContent = '⚠ Asigna un porcentaje a cada RA';
+                    estadoEl.className = 'text-xs text-amber-400 mt-1';
+                } else if (bloques.length === 0) {
+                    estadoEl.textContent = 'Añade un RA para empezar';
+                    estadoEl.className = 'text-xs text-zinc-400 mt-1';
+                } else {
+                    estadoEl.textContent = 'Introduce notas, porcentajes de actividad y porcentaje de cada RA';
+                    estadoEl.className = 'text-xs text-zinc-400 mt-1';
+                }
             }
+
+            if (sumPctRA > 0) {
+                if (Math.abs(sumPctRA - 100) > 0.01) {
+                    porcentajeTotalEl.textContent = 'Porcentaje total de los RA: ' + formatearPorcentaje(sumPctRA) + '% (debería sumar 100%)';
+                    porcentajeTotalEl.className = 'text-[11px] font-mono text-amber-400 mt-2';
+                } else {
+                    porcentajeTotalEl.textContent = 'Porcentaje total de los RA: 100% ✓';
+                    porcentajeTotalEl.className = 'text-[11px] font-mono text-emerald-400 mt-2';
+                }
+            } else {
+                porcentajeTotalEl.textContent = '';
+                porcentajeTotalEl.className = 'text-[11px] font-mono text-zinc-500 mt-2';
+            }
+
+            return { sumNPR, sumPctRA, hayInvalidos, faltanPorcentajesRA };
         }
 
         function simular() {
-            const { sumNP, sumP } = recogerDatos();
+            const { sumNPR, sumPctRA } = calcular();
             const pesoRestante = parseFloat(document.getElementById('pesoRestante').value);
             const objetivo = parseFloat(document.getElementById('mediaObjetivo').value);
             const res = document.getElementById('simResult');
-            if (isNaN(pesoRestante) || pesoRestante <= 0 || isNaN(objetivo) || objetivo < 0 || objetivo > 10) {
-                res.textContent = 'Introduce un peso restante mayor que 0 y una media objetivo entre 0 y 10.';
+            if (isNaN(pesoRestante) || pesoRestante <= 0 || pesoRestante > 100 || isNaN(objetivo) || objetivo < 0 || objetivo > 10) {
+                res.textContent = 'Introduce un porcentaje restante entre 0 y 100 y una nota objetivo entre 0 y 10.';
                 res.className = 'text-xs text-amber-400 font-mono min-h-[16px]';
                 return;
             }
-            const totalPeso = sumP + pesoRestante;
-            const notaNecesaria = (objetivo * totalPeso - sumNP) / pesoRestante;
+            if (sumPctRA + pesoRestante > 100.01) {
+                res.textContent = 'Los RA actuales (' + formatearPorcentaje(sumPctRA) + '%) más el restante (' + formatearPorcentaje(pesoRestante) + '%) superan el 100%.';
+                res.className = 'text-xs text-amber-400 font-mono min-h-[16px]';
+                return;
+            }
+            const totalPct = sumPctRA + pesoRestante;
+            const notaNecesaria = (objetivo * totalPct - sumNPR) / pesoRestante;
             if (notaNecesaria > 10) {
                 res.textContent = `Necesitas ${notaNecesaria.toFixed(2)} → imposible (máx 10).`;
                 res.className = 'text-xs text-rose-400 font-mono min-h-[16px]';
@@ -301,31 +517,52 @@
                 res.textContent = `Ya alcanzas el objetivo (necesitarías ${notaNecesaria.toFixed(2)}).`;
                 res.className = 'text-xs text-emerald-400 font-mono min-h-[16px]';
             } else {
-                res.textContent = `Necesitas una nota de ${notaNecesaria.toFixed(2)} en el peso restante.`;
+                res.textContent = `Necesitas una nota de ${notaNecesaria.toFixed(2)} en el ${formatearPorcentaje(pesoRestante)}% restante.`;
                 res.className = 'text-xs text-emerald-400 font-mono min-h-[16px]';
             }
         }
 
-        function cargarEjemplo() {
-            document.getElementById('filas').innerHTML = '';
-            contador = 0;
-            agregarFila('Programación', '7.5', '8');
-            agregarFila('Acceso a Datos', '6.0', '6');
-            agregarFila('PSP', '8.0', '5');
-            agregarFila('Interfaces', '7.0', '4');
-            agregarFila('Sistemas', '6.5', '4');
+        function resetSimulador() {
             document.getElementById('pesoRestante').value = '';
             document.getElementById('mediaObjetivo').value = '';
-            document.getElementById('simResult').textContent = '';
+            const res = document.getElementById('simResult');
+            res.textContent = '';
+            res.className = 'text-xs text-zinc-300 font-mono min-h-[16px]';
+        }
+
+        function agregarRAConActividades(porcentaje, actividades) {
+            const bloque = agregarRA(porcentaje, false);
+            actividades.forEach(([nombre, nota, pct]) => agregarActividad(bloque, nombre, nota, pct));
+        }
+
+        function cargarEjemplo() {
+            document.getElementById('rasContainer').innerHTML = '';
+            contadorRA = 0;
+            contadorActividad = 0;
+            agregarRAConActividades('40', [
+                ['Prueba teórica', '7.5', '40'],
+                ['Práctica de clase', '8.0', '30'],
+                ['Proyecto final', '6.5', '30']
+            ]);
+            agregarRAConActividades('35', [
+                ['Examen de conceptos', '6.0', '50'],
+                ['Trabajo en grupo', '7.0', '25'],
+                ['Exposición', '8.0', '25']
+            ]);
+            agregarRAConActividades('25', [
+                ['Actividad 1', '5.5', '40'],
+                ['Actividad 2', '6.0', '60']
+            ]);
+            resetSimulador();
+            calcular();
         }
 
         function limpiar() {
-            document.getElementById('filas').innerHTML = '';
-            contador = 0;
-            document.getElementById('pesoRestante').value = '';
-            document.getElementById('mediaObjetivo').value = '';
-            document.getElementById('simResult').textContent = '';
-            agregarFila();
+            document.getElementById('rasContainer').innerHTML = '';
+            contadorRA = 0;
+            contadorActividad = 0;
+            resetSimulador();
+            agregarRA();
         }
 
         ['pesoRestante', 'mediaObjetivo'].forEach(id => {
@@ -337,7 +574,7 @@
             });
         });
 
-        agregarFila();
+        agregarRA();
     </script>
 </body>
 </html>

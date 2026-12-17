@@ -6,7 +6,7 @@ Hub estático de utilidades para estudiantes de DAM y DAW. No requiere build ni 
 
 ## Estructura
 
-- `index.html`: hub principal con buscador, filtros por categoría, vista de tarjetas/lista, 60 snippets del diccionario, documentación y recursos.
+- `index.html`: hub principal con buscador, filtros por categoría, vista de tarjetas/lista, diccionario de 60 snippets con contadores dinámicos, documentación y recursos.
 - `assets/theme.css`: tema oscuro compartido, estilos de documentación, scrollbars y estados de foco.
 - `assets/common.js`: utilidades globales (`copiarAlPortapapeles`, `copiarConFeedback`, `avisarBoton`, `descargarTexto`).
 - Carpetas de herramientas (cada una con su `index.html` y su sección `#documentacion`):
@@ -18,7 +18,7 @@ Hub estático de utilidades para estudiantes de DAM y DAW. No requiere build ni 
   - `formateador-sql`: formateo y validación de SQL.
   - `validador-regex`: probar expresiones regulares con flags y resaltado.
   - `subnetting`: cálculo de subredes IPv4/CIDR.
-  - `calculadora-notas`: nota media ponderada con simulador.
+  - `calculadora-notas`: calculadora de nota por RA (actividades y RA ponderados por porcentaje) con simulador.
   - `pomodoro`: temporizador de productividad.
   - `generador-gitignore`: generador de `.gitignore` por stack.
   - `generador-readme`: generador de `README.md`.
