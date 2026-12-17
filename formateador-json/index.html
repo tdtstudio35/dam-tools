@@ -9,33 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #09090b !important;
-            color: #e4e4e7 !important;
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        .bg-grid-pattern {
-            background-image: radial-gradient(#27272a 1px, transparent 1px);
-            background-size: 24px 24px;
-            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 60%, transparent 100%);
-            mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 60%, transparent 100%);
-        }
-        code, pre, textarea, input.font-mono, .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        pre::-webkit-scrollbar, textarea::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        pre::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        pre::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 3px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative overflow-x-hidden">
 
@@ -43,39 +18,47 @@
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
     <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[550px] h-[220px] bg-amber-500/10 blur-[120px] rounded-full z-0"></div>
 
-    <!-- TOPBAR -->
-    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl">
-        <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-            <div class="flex items-center gap-3 font-mono text-xs">
-                <a href="../" class="flex items-center gap-2 font-semibold text-white hover:text-emerald-400 transition">
-                    <span class="bg-emerald-500 text-zinc-950 font-bold px-1.5 py-0.5 rounded">TDT</span>
-                    <span>studio.dev</span>
+    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-2xl w-full">
+        <div class="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 font-mono text-xs sm:text-sm">
+                <a href="../" class="flex items-center gap-2.5 font-semibold text-white hover:text-emerald-400 transition group">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400 text-xs shadow-sm group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-all">TDT</span>
+                    <span class="font-extrabold tracking-tight">studio<span class="text-emerald-400">.dev</span></span>
                 </a>
                 <span class="text-zinc-600">/</span>
-                <span class="text-amber-400">formateador-json</span>
+                <span class="text-amber-400 font-medium">formateador-json</span>
             </div>
-
-            <a href="../" class="font-mono text-xs text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg transition">
-                ← Volver al Hub
+            <a href="../" class="font-mono text-xs sm:text-sm text-zinc-300 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-emerald-500/40 px-3.5 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                <span>←</span><span>Volver al Hub</span>
             </a>
         </div>
     </header>
 
+    <!-- ANUNCIO SUPERIOR -->
+    <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 sm:pt-6 relative z-10">
+        <div class="w-full bg-zinc-900/50 border border-zinc-800/80 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center overflow-hidden shadow-md">
+            <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Publicidad</span>
+            <div class="w-full flex justify-center items-center overflow-hidden" style="min-height: 60px; z-index: 10;">
+                <iframe data-aa='2460366' src='//ad.a-ads.com/2460366/?size=Adaptive' class="w-full max-w-[728px] h-[65px] sm:h-[90px]" title='Publicidad' style='border:0; padding:0; overflow:hidden; display:block; margin:auto'></iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- CONTENEDOR 3 COLUMNAS CON LATERALES A-ADS -->
-    <div class="max-w-[1300px] mx-auto px-4 flex-1 w-full relative z-10 flex justify-center gap-6">
+    <div class="max-w-[1400px] mx-auto px-3.5 sm:px-4 flex-1 w-full relative z-10 flex items-start justify-center gap-7 min-w-0">
 
         <!-- LATERAL IZQUIERDO: ANUNCIO A-ADS -->
-        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-20 h-fit">
-            <div class="w-full rounded-2xl border border-zinc-800/60 bg-zinc-900/20 p-2 flex flex-col items-center justify-center text-center overflow-hidden">
-                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-600 mb-2">Publicidad</span>
-                <div style="width: 160px; margin: auto; z-index: 99998; height: auto">
+        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
+            <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
+                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-2">Publicidad</span>
+                <div style="width: 160px; margin: auto; z-index: 10; height: auto">
                     <iframe data-aa='2460358' src='//ad.a-ads.com/2460358/?size=160x600' title='Publicidad' style='border:0; padding:0; width:160px; height:600px; overflow:hidden; display:block; margin:auto'></iframe>
                 </div>
             </div>
         </aside>
 
         <!-- CONTENIDO CENTRAL -->
-        <main class="max-w-5xl flex-1 py-8">
+        <main class="max-w-5xl w-full flex-1 min-w-0 py-8 sm:py-10 fade-in">
 
             <div class="mb-6">
                 <div class="flex flex-wrap items-center gap-2 font-mono text-xs mb-2">
@@ -96,22 +79,22 @@
                     <div class="flex items-center justify-between">
                         <label class="font-mono text-[11px] uppercase text-zinc-400">Entrada JSON Raw</label>
                         <div class="flex items-center gap-2.5">
-                            <button onclick="cargarEjemploJson()" class="font-mono text-[11px] text-amber-400 hover:underline">Cargar ejemplo API</button>
-                            <button onclick="limpiarJson()" class="font-mono text-[11px] text-zinc-500 hover:text-rose-400">Vaciar</button>
+                            <button type="button" onclick="cargarEjemploJson()" class="font-mono text-[11px] text-amber-400 hover:underline">Cargar ejemplo API</button>
+                            <button type="button" onclick="limpiarJson()" class="font-mono text-[11px] text-zinc-500 hover:text-rose-400">Vaciar</button>
                         </div>
                     </div>
 
-                    <textarea id="jsonInput" rows="15" oninput="procesarJson()" placeholder='{"id": 1, "nombre": "Pega tu JSON aquí..."}'
+                    <textarea id="jsonInput" rows="15" oninput="procesarJson()" spellcheck="false" aria-label="Entrada JSON" placeholder='{"id": 1, "nombre": "Pega tu JSON aquí..."}'
                         class="w-full bg-zinc-950 border border-zinc-800 focus:border-amber-500 rounded-xl p-3.5 text-zinc-200 font-mono text-xs focus:outline-none leading-relaxed"></textarea>
 
                     <div id="statusBox" class="rounded-xl p-3.5 border text-xs font-mono flex items-start justify-between gap-3">
-                        <div id="statusText">Esperando JSON...</div>
+                        <div id="statusText" aria-live="polite" class="whitespace-pre-line">Esperando JSON...</div>
                         <div id="statsText" class="text-[11px] text-zinc-400 shrink-0">0 B</div>
                     </div>
 
                     <div class="pt-2 border-t border-zinc-800 flex items-center justify-between gap-3">
-                        <label class="font-mono text-[11px] uppercase text-zinc-400 shrink-0">Nombre Clase Raíz:</label>
-                        <input type="text" id="rootClassName" value="RespuestaApi" oninput="procesarJson()"
+                        <label for="rootClassName" class="font-mono text-[11px] uppercase text-zinc-400 shrink-0">Nombre Clase Raíz:</label>
+                        <input type="text" id="rootClassName" value="RespuestaApi" oninput="procesarJson()" spellcheck="false"
                             class="w-full bg-zinc-950 border border-zinc-800 focus:border-emerald-500 rounded-lg px-3 py-1.5 text-white font-mono text-xs focus:outline-none">
                     </div>
 
@@ -122,43 +105,89 @@
                     
                     <div class="bg-zinc-950 border-b border-zinc-800 p-2 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap items-center gap-1 font-mono text-xs">
-                            <button onclick="cambiarPestana('pretty', this)" class="modo-btn bg-emerald-500 text-zinc-950 font-semibold px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="cambiarPestana('pretty', this)" class="modo-btn bg-emerald-500 text-zinc-950 font-semibold px-3 py-1.5 rounded-lg transition">
                                 ✨ Formateado
                             </button>
-                            <button onclick="cambiarPestana('minified', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="cambiarPestana('minified', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
                                 📦 Minificado
                             </button>
-                            <button onclick="cambiarPestana('java', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="cambiarPestana('java', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
                                 ☕ Clase Java
                             </button>
-                            <button onclick="cambiarPestana('dart', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="cambiarPestana('dart', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
                                 💙 Flutter (Dart)
                             </button>
-                            <button onclick="cambiarPestana('ts', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="cambiarPestana('ts', this)" class="modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition">
                                 🔷 TypeScript
                             </button>
                         </div>
 
                         <div class="flex items-center gap-2 ml-auto">
-                            <button onclick="copiarSalida()" id="btnCopiar" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 border border-zinc-700 px-3 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="copiarSalida()" id="btnCopiar" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 border border-zinc-700 px-3 py-1.5 rounded-lg transition">
                                 Copiar salida
                             </button>
                         </div>
                     </div>
 
-                    <pre id="outputCode" class="p-5 text-xs text-emerald-300 overflow-x-auto leading-relaxed max-h-[540px] select-all"></pre>
+                    <pre id="outputCode" aria-live="polite" class="p-5 text-xs text-emerald-300 overflow-x-auto leading-relaxed max-h-[540px] select-all"></pre>
 
                 </div>
 
             </div>
 
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Suite JSON</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Pega tu JSON en el área de entrada o pulsa <code>Cargar ejemplo API</code>.</li>
+                            <li><span class="docs-step">2</span> La validación y el tamaño se actualizan al instante; si hay un error de sintaxis se indica su causa.</li>
+                            <li><span class="docs-step">3</span> Elige una pestaña de salida y pulsa <code>Copiar salida</code> para llevarte el resultado.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🗂️ Pestañas de salida</h3>
+                        <ul class="space-y-1">
+                            <li><code>Formateado</code>: JSON embellecido con 4 espacios de indentación.</li>
+                            <li><code>Minificado</code>: JSON en una sola línea sin espacios sobrantes.</li>
+                            <li><code>Clase Java</code>: POJO con campos privados, constructor vacío, getters y setters.</li>
+                            <li><code>Flutter (Dart)</code>: clase con constructor y <code>factory fromJson</code>.</li>
+                            <li><code>TypeScript</code>: interfaces <code>export interface</code>, incluidas las anidadas.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔎 Inferencia de tipos</h3>
+                        <ul class="space-y-1">
+                            <li>Los enteros se infieren como <code>int</code> (o <code>long</code> si superan el rango de 32 bits) y los decimales como <code>double</code>.</li>
+                            <li>Los objetos anidados generan clases o interfaces secundarias con el nombre de la clave en PascalCase.</li>
+                            <li>Los arrays se convierten en <code>List&lt;T&gt;</code> en Java/Dart y <code>T[]</code> en TypeScript; si el array contiene objetos se genera su clase/interface.</li>
+                            <li>Los valores <code>null</code> se tipan como <code>Object</code>, <code>dynamic</code> o <code>any</code> según el lenguaje.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Notas y limitaciones</h3>
+                        <ul class="space-y-1">
+                            <li>Para generar clases, la raíz debe ser un objeto o un array con al menos un objeto; si es un array se usa el primer objeto como modelo.</li>
+                            <li>Los nombres de campos se sanean a identificadores válidos (camelCase en Java/Dart; propiedades entre comillas si hace falta en TypeScript).</li>
+                            <li>El código generado es una plantilla: revisa anotaciones, imports y tipos antes de usarlo en producción.</li>
+                            <li>Todo se procesa en tu navegador; el JSON no se envía a ningún servidor.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
         </main>
 
         <!-- LATERAL DERECHO: ANUNCIO A-ADS -->
-        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-20 h-fit">
-            <div class="w-full rounded-2xl border border-zinc-800/60 bg-zinc-900/20 p-2 flex flex-col items-center justify-center text-center overflow-hidden">
-                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-600 mb-2">Publicidad</span>
-                <div style="width: 160px; margin: auto; z-index: 99998; height: auto">
+        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
+            <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
+                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-2">Publicidad</span>
+                <div style="width: 160px; margin: auto; z-index: 10; height: auto">
                     <iframe data-aa='2460358' src='//ad.a-ads.com/2460358/?size=160x600' title='Publicidad' style='border:0; padding:0; width:160px; height:600px; overflow:hidden; display:block; margin:auto'></iframe>
                 </div>
             </div>
@@ -166,8 +195,35 @@
 
     </div>
 
+    <!-- ANUNCIO INFERIOR -->
+    <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-4 pb-4 relative z-10">
+        <div class="w-full bg-zinc-900/40 border border-zinc-800/70 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center overflow-hidden shadow-md">
+            <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Publicidad</span>
+            <div class="w-full flex justify-center items-center overflow-hidden" style="min-height: 60px; z-index: 10;">
+                <iframe data-aa='2460366' src='//ad.a-ads.com/2460366/?size=Adaptive' class="w-full max-w-[728px] h-[65px] sm:h-[90px]" title='Publicidad' style='border:0; padding:0; overflow:hidden; display:block; margin:auto'></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-900/90 bg-zinc-950/60 py-6 sm:py-7 text-xs font-mono text-zinc-500 relative z-10 mt-6 sm:mt-8">
+        <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
+            <p>TDT Studio © 2026 — Utilidades creadas para DAM y DAW.</p>
+            <a href="../" class="text-zinc-400 hover:text-emerald-400 transition">← Volver al inicio del workspace</a>
+        </div>
+    </footer>
+
     <script>
         let modoSalida = 'pretty';
+
+        const PALABRAS_RESERVADAS_JAVA = new Set([
+            'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char',
+            'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum',
+            'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements',
+            'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new',
+            'package', 'private', 'protected', 'public', 'return', 'short', 'static',
+            'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws',
+            'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null'
+        ]);
 
         const EJEMPLO_API = `{
   "id_usuario": 42,
@@ -183,62 +239,112 @@
   }
 }`;
 
-        function snakeToCamel(str) {
-            return str.replace(/_([a-zA-Z0-9])/g, (_, l) => l.toUpperCase());
+        function quitarAcentos(texto) {
+            return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
 
-        function capitalize(str) {
-            const c = snakeToCamel(str);
-            return c.charAt(0).toUpperCase() + c.slice(1);
+        function partesIdentificador(texto) {
+            return quitarAcentos(texto).replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        }
+
+        function claveACamel(clave, fallback = 'campo') {
+            const partes = partesIdentificador(clave);
+            let res = '';
+            if (partes.length) {
+                res = partes[0].charAt(0).toLowerCase() + partes[0].slice(1);
+                for (let i = 1; i < partes.length; i++) {
+                    res += partes[i].charAt(0).toUpperCase() + partes[i].slice(1);
+                }
+            }
+            if (!res) res = fallback;
+            if (/^[0-9]/.test(res)) res = '_' + res;
+            if (PALABRAS_RESERVADAS_JAVA.has(res)) res = 'campo' + res.charAt(0).toUpperCase() + res.slice(1);
+            return res;
+        }
+
+        function claveAPascal(clave, fallback = 'Dato') {
+            const partes = partesIdentificador(clave);
+            let res = partes.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+            if (!res) res = fallback;
+            if (/^[0-9]/.test(res)) res = 'Tipo' + res;
+            return res;
+        }
+
+        function nombreUnico(base, usados) {
+            let nombre = base;
+            let n = 2;
+            while (usados.has(nombre)) {
+                nombre = base + n;
+                n++;
+            }
+            usados.add(nombre);
+            return nombre;
+        }
+
+        function esObjetoPlano(v) {
+            return v !== null && typeof v === 'object' && !Array.isArray(v);
+        }
+
+        function obtenerObjetoRaiz(parsed) {
+            if (Array.isArray(parsed)) return parsed.find(esObjetoPlano) || null;
+            if (esObjetoPlano(parsed)) return parsed;
+            return null;
         }
 
         function cambiarPestana(nuevoModo, btnPulsado) {
             modoSalida = nuevoModo;
             document.querySelectorAll('.modo-btn').forEach(b => {
-                b.className = 'modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition';
+                const activo = b === btnPulsado;
+                b.className = activo
+                    ? 'modo-btn bg-emerald-500 text-zinc-950 font-semibold px-3 py-1.5 rounded-lg transition'
+                    : 'modo-btn text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg transition';
+                b.setAttribute('aria-pressed', activo ? 'true' : 'false');
             });
-            btnPulsado.className = 'modo-btn bg-emerald-500 text-zinc-950 font-semibold px-3 py-1.5 rounded-lg transition';
             procesarJson();
         }
 
-        function inferirTipoJava(val, key) {
+        // -------------------- JAVA --------------------
+        function inferirTipoJava(val, key, estado) {
             if (val === null) return 'Object';
             if (typeof val === 'boolean') return 'boolean';
-            if (typeof val === 'number') return Number.isInteger(val) ? 'int' : 'double';
+            if (typeof val === 'number') {
+                if (!Number.isInteger(val)) return 'double';
+                return (val > 2147483647 || val < -2147483648) ? 'long' : 'int';
+            }
             if (typeof val === 'string') return 'String';
             if (Array.isArray(val)) {
+                estado.usaList = true;
                 if (val.length === 0) return 'List<Object>';
-                const inner = inferirTipoJava(val[0], key);
-                const boxed = { 'int': 'Integer', 'double': 'Double', 'boolean': 'Boolean' }[inner] || inner;
+                const inner = inferirTipoJava(val[0], key, estado);
+                const boxed = { 'int': 'Integer', 'double': 'Double', 'boolean': 'Boolean', 'long': 'Long' }[inner] || inner;
                 return `List<${boxed}>`;
             }
-            if (typeof val === 'object') return capitalize(key);
+            if (typeof val === 'object') return claveAPascal(key, 'Dato');
             return 'String';
         }
 
-        function generarClasesJavaDesdeJson(obj, className) {
-            let subClases = '';
-            let usaList = false;
-            let fields = [];
-
+        function construirClaseJava(obj, className, estado, subClases) {
+            const usados = new Set();
+            const fields = [];
             for (const [k, v] of Object.entries(obj)) {
-                const tipo = inferirTipoJava(v, k);
-                if (tipo.startsWith('List<')) usaList = true;
-                const nombreCampo = snakeToCamel(k);
-                fields.push({ rawKey: k, name: nombreCampo, type: tipo });
+                const tipo = inferirTipoJava(v, k, estado);
+                const nombreCampo = nombreUnico(claveACamel(k), usados);
+                fields.push({ name: nombreCampo, type: tipo });
 
-                if (v !== null && typeof v === 'object' && !Array.isArray(v)) {
-                    subClases += '\n' + generarClasesJavaDesdeJson(v, capitalize(k));
-                } else if (Array.isArray(v) && v.length > 0 && typeof v[0] === 'object' && v[0] !== null) {
-                    subClases += '\n' + generarClasesJavaDesdeJson(v[0], capitalize(k));
+                if (v && typeof v === 'object') {
+                    const primero = Array.isArray(v) ? v[0] : v;
+                    if (esObjetoPlano(primero)) {
+                        const subName = claveAPascal(k, 'Dato');
+                        if (!estado.clases.has(subName)) {
+                            estado.clases.add(subName);
+                            const subCode = construirClaseJava(primero, subName, estado, subClases);
+                            subClases.push(subCode);
+                        }
+                    }
                 }
             }
 
-            let code = '';
-            if (usaList && className === capitalize(document.getElementById('rootClassName').value || 'RespuestaApi')) {
-                code += `import java.util.List;\n\n`;
-            }
-            code += `public class ${className} {\n\n`;
+            let code = `public class ${className} {\n\n`;
             fields.forEach(f => {
                 code += `    private ${f.type} ${f.name};\n`;
             });
@@ -249,10 +355,19 @@
                 code += `    public ${f.type} ${pref}${cap}() { return ${f.name}; }\n`;
                 code += `    public void set${cap}(${f.type} ${f.name}) { this.${f.name} = ${f.name}; }\n\n`;
             });
-            code += `}` + subClases;
+            code += `}`;
             return code;
         }
 
+        function generarClasesJavaDesdeJson(obj, className) {
+            const estado = { usaList: false, clases: new Set([className]) };
+            const subClases = [];
+            const rootCode = construirClaseJava(obj, className, estado, subClases);
+            const importLine = estado.usaList ? 'import java.util.List;\n\n' : '';
+            return importLine + [rootCode, ...subClases].join('\n\n');
+        }
+
+        // -------------------- DART --------------------
         function inferirTipoDart(val, key) {
             if (val === null) return 'dynamic';
             if (typeof val === 'boolean') return 'bool';
@@ -262,20 +377,34 @@
                 if (val.length === 0) return 'List<dynamic>';
                 return `List<${inferirTipoDart(val[0], key)}>`;
             }
-            if (typeof val === 'object') return capitalize(key);
+            if (typeof val === 'object') return claveAPascal(key, 'Dato');
             return 'dynamic';
         }
 
-        function generarDartDesdeJson(obj, className) {
-            let subClases = '';
-            let fields = [];
-
+        function construirClaseDart(obj, className, subClases, estado) {
+            const usados = new Set();
+            const fields = [];
             for (const [k, v] of Object.entries(obj)) {
                 const tipo = inferirTipoDart(v, k);
-                const isObj = (v !== null && typeof v === 'object' && !Array.isArray(v));
-                fields.push({ rawKey: k, name: snakeToCamel(k), type: tipo, isObj });
+                const name = nombreUnico(claveACamel(k), usados);
+                const isObj = esObjetoPlano(v);
+                const isObjList = Array.isArray(v) && v.length > 0 && esObjetoPlano(v[0]);
+                let innerType = null;
+                if (Array.isArray(v) && v.length > 0) innerType = inferirTipoDart(v[0], k);
+                fields.push({ rawKey: k, name, type: tipo, isObj, isObjList, innerType });
+
                 if (isObj) {
-                    subClases += '\n\n' + generarDartDesdeJson(v, capitalize(k));
+                    const subName = claveAPascal(k, 'Dato');
+                    if (!estado.clases.has(subName)) {
+                        estado.clases.add(subName);
+                        subClases.push(construirClaseDart(v, subName, subClases, estado));
+                    }
+                } else if (isObjList) {
+                    const subName = claveAPascal(k, 'Dato');
+                    if (!estado.clases.has(subName)) {
+                        estado.clases.add(subName);
+                        subClases.push(construirClaseDart(v[0], subName, subClases, estado));
+                    }
                 }
             }
 
@@ -290,37 +419,65 @@
             code += `  });\n\n`;
             code += `  factory ${className}.fromJson(Map<String, dynamic> json) {\n    return ${className}(\n`;
             fields.forEach(f => {
+                const keyLit = JSON.stringify(f.rawKey);
                 if (f.isObj) {
-                    code += `      ${f.name}: ${f.type}.fromJson(json['${f.rawKey}']),\n`;
+                    code += `      ${f.name}: ${f.type}.fromJson(Map<String, dynamic>.from(json[${keyLit}])),\n`;
+                } else if (f.isObjList) {
+                    code += `      ${f.name}: (json[${keyLit}] as List<dynamic>? ?? []).map((e) => ${f.innerType}.fromJson(Map<String, dynamic>.from(e))).toList(),\n`;
                 } else if (f.type.startsWith('List<')) {
-                    code += `      ${f.name}: List.from(json['${f.rawKey}'] ?? []),\n`;
+                    code += `      ${f.name}: List<${f.innerType}>.from(json[${keyLit}] ?? []),\n`;
                 } else {
-                    code += `      ${f.name}: json['${f.rawKey}'],\n`;
+                    code += `      ${f.name}: json[${keyLit}],\n`;
                 }
             });
             code += `    );\n  }\n}`;
-            return code + subClases;
+            return code;
+        }
+
+        function generarDartDesdeJson(obj, className) {
+            const estado = { clases: new Set([className]) };
+            const subClases = [];
+            const rootCode = construirClaseDart(obj, className, subClases, estado);
+            return [rootCode, ...subClases].join('\n\n');
+        }
+
+        // -------------------- TYPESCRIPT --------------------
+        function resolverTipoTs(val, key, estado) {
+            if (val === null) return 'any';
+            if (typeof val === 'string') return 'string';
+            if (typeof val === 'number') return 'number';
+            if (typeof val === 'boolean') return 'boolean';
+            if (Array.isArray(val)) {
+                if (val.length === 0) return 'any[]';
+                const inner = resolverTipoTs(val[0], key, estado);
+                return inner.includes('|') ? `(${inner})[]` : `${inner}[]`;
+            }
+            if (typeof val === 'object') {
+                const nombre = claveAPascal(key, 'Dato');
+                if (!estado.clases.has(nombre)) {
+                    estado.clases.add(nombre);
+                    estado.sub.push(construirInterfaceTs(val, nombre, estado));
+                }
+                return nombre;
+            }
+            return 'any';
+        }
+
+        function construirInterfaceTs(obj, interfaceName, estado) {
+            let code = `export interface ${interfaceName} {\n`;
+            for (const [k, v] of Object.entries(obj)) {
+                const tsType = resolverTipoTs(v, k, estado);
+                const prop = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k);
+                code += `  ${prop}: ${tsType};\n`;
+            }
+            code += `}`;
+            return code;
         }
 
         function generarTsDesdeJson(obj, interfaceName) {
-            let subInterfaces = '';
-            let code = `export interface ${interfaceName} {\n`;
-
-            for (const [k, v] of Object.entries(obj)) {
-                let tsType = 'any';
-                if (typeof v === 'string') tsType = 'string';
-                else if (typeof v === 'number') tsType = 'number';
-                else if (typeof v === 'boolean') tsType = 'boolean';
-                else if (Array.isArray(v)) {
-                    tsType = v.length > 0 ? `${typeof v[0]}[]` : 'any[]';
-                } else if (v !== null && typeof v === 'object') {
-                    tsType = capitalize(k);
-                    subInterfaces += '\n\n' + generarTsDesdeJson(v, tsType);
-                }
-                code += `  ${k}: ${tsType};\n`;
-            }
-            code += `}`;
-            return code + subInterfaces;
+            const estado = { sub: [], clases: new Set([interfaceName]) };
+            const rootCode = construirInterfaceTs(obj, interfaceName, estado);
+            return [rootCode, ...estado.sub].join('\n\n');
         }
 
         function procesarJson() {
@@ -329,7 +486,8 @@
             const statusText = document.getElementById('statusText');
             const statsText = document.getElementById('statsText');
             const output = document.getElementById('outputCode');
-            const rootName = capitalize(document.getElementById('rootClassName').value.trim() || 'RespuestaApi');
+            const rootInput = document.getElementById('rootClassName').value.trim();
+            const rootName = claveAPascal(rootInput || 'RespuestaApi', 'RespuestaApi');
 
             const bytes = new Blob([raw]).size;
             statsText.textContent = bytes > 1024 ? `${(bytes / 1024).toFixed(2)} KB` : `${bytes} B`;
@@ -343,17 +501,24 @@
 
             try {
                 const parsed = JSON.parse(raw);
-                const numKeys = (typeof parsed === 'object' && parsed !== null) ? Object.keys(parsed).length : 0;
+                const numKeys = Array.isArray(parsed)
+                    ? parsed.length
+                    : (parsed && typeof parsed === 'object' ? Object.keys(parsed).length : 0);
+                const descripcion = Array.isArray(parsed)
+                    ? `${numKeys} elemento(s) en el array`
+                    : (parsed && typeof parsed === 'object' ? `${numKeys} propiedades en raíz` : 'valor primitivo');
 
                 statusBox.className = 'rounded-xl p-3.5 border border-emerald-500/40 bg-emerald-950/30 text-xs font-mono flex items-start justify-between gap-3 text-emerald-400';
-                statusText.innerHTML = `<strong>✓ JSON Válido</strong> • ${numKeys} propiedades en raíz`;
+                statusText.textContent = `✓ JSON Válido • ${descripcion}`;
 
-                const targetObj = Array.isArray(parsed) ? (parsed[0] || {}) : parsed;
+                const targetObj = obtenerObjetoRaiz(parsed);
 
                 if (modoSalida === 'pretty') {
                     output.textContent = JSON.stringify(parsed, null, 4);
                 } else if (modoSalida === 'minified') {
                     output.textContent = JSON.stringify(parsed);
+                } else if (!targetObj) {
+                    output.textContent = '// Para generar clases, el JSON debe ser un objeto o un array con al menos un objeto.';
                 } else if (modoSalida === 'java') {
                     output.textContent = generarClasesJavaDesdeJson(targetObj, rootName);
                 } else if (modoSalida === 'dart') {
@@ -363,7 +528,7 @@
                 }
             } catch (err) {
                 statusBox.className = 'rounded-xl p-3.5 border border-rose-500/40 bg-rose-950/30 text-xs font-mono flex items-start justify-between gap-3 text-rose-400';
-                statusText.innerHTML = `<strong>✕ Error de Sintaxis JSON:</strong><br>${err.message}`;
+                statusText.textContent = `✕ Error de Sintaxis JSON:\n${err.message}`;
                 output.textContent = `// Corrige el error de sintaxis indicado a la izquierda para continuar:\n// ${err.message}`;
             }
         }
@@ -378,18 +543,29 @@
             procesarJson();
         }
 
-        function copiarSalida() {
-            const texto = document.getElementById('outputCode').textContent;
-            navigator.clipboard.writeText(texto);
+        async function copiarSalida() {
             const btn = document.getElementById('btnCopiar');
-            btn.textContent = '¡Copiado! ✓';
-            btn.classList.add('bg-emerald-500', 'text-zinc-950');
-            setTimeout(() => {
-                btn.textContent = 'Copiar salida';
-                btn.classList.remove('bg-emerald-500', 'text-zinc-950');
-            }, 1800);
+            const raw = document.getElementById('jsonInput').value.trim();
+            const status = document.getElementById('statusText').textContent;
+            if (!raw) {
+                avisarBoton(btn, 'Nada que copiar');
+                return;
+            }
+            if (status.startsWith('✕')) {
+                avisarBoton(btn, 'Corrige el JSON primero');
+                return;
+            }
+            const texto = document.getElementById('outputCode').textContent;
+            if (!texto.trim() || texto.startsWith('//')) {
+                avisarBoton(btn, 'Sin salida válida');
+                return;
+            }
+            await copiarConFeedback(texto, btn, '¡Copiado! ✓');
         }
 
+        document.querySelectorAll('.modo-btn').forEach((b, i) => {
+            b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        });
         cargarEjemploJson();
     </script>
 </body>

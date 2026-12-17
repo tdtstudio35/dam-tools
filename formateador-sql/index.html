@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, textarea.font-mono, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -65,15 +59,52 @@
             </div>
 
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-4">
-                <textarea id="inputSql" rows="10" placeholder="SELECT * FROM alumnos WHERE id=1 AND nombre='Ana';" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs sm:text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 leading-relaxed"></textarea>
+                <textarea id="inputSql" rows="10" spellcheck="false" aria-label="Consulta SQL" placeholder="SELECT * FROM alumnos WHERE id=1 AND nombre='Ana';" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs sm:text-sm font-mono text-white placeholder-zinc-600 focus:outline-none focus:border-emerald-500/70 leading-relaxed"></textarea>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="formatear()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Formatear</button>
-                    <button onclick="copiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar resultado</button>
-                    <button onclick="limpiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Limpiar</button>
+                    <button type="button" onclick="formatear()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Formatear</button>
+                    <button type="button" onclick="copiar()" id="btnCopiarSql" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar resultado</button>
+                    <button type="button" onclick="limpiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Limpiar</button>
                 </div>
-                <div id="validacion" class="font-mono text-xs"></div>
-                <pre id="outputSql" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs sm:text-sm text-zinc-200 overflow-x-auto leading-relaxed min-h-[120px]"></pre>
+                <div id="validacion" aria-live="polite" class="font-mono text-xs min-h-[16px]"></div>
+                <pre id="outputSql" aria-live="polite" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs sm:text-sm text-zinc-200 overflow-x-auto leading-relaxed min-h-[120px]"></pre>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Formateador SQL</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Pega tu consulta o script SQL en el área de texto.</li>
+                            <li><span class="docs-step">2</span> Pulsa <code>Formatear</code> (o escribe y pulsa el botón) para reorganizar cláusulas e indentar.</li>
+                            <li><span class="docs-step">3</span> Copia el resultado con <code>Copiar resultado</code> o límpialo con <code>Limpiar</code>.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🧹 Qué hace el formateador</h3>
+                        <ul class="space-y-1">
+                            <li>Coloca las cláusulas principales (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, <code>JOIN</code>, etc.) en líneas separadas.</li>
+                            <li>Pasa palabras clave a mayúsculas e indenta paréntesis y condiciones <code>AND</code>/<code>OR</code>.</li>
+                            <li>Respeta el contenido de cadenas (<code>'...'</code>, <code>"..."</code>, <code>`...`</code>) y comentarios (<code>--</code>, <code>/* ... */</code>): no cambia su interior.</li>
+                            <li>Normaliza el punto y coma final sin duplicarlo.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>✅ Validación</h3>
+                        <p>Se comprueba el equilibrio de paréntesis y comillas fuera de comentarios. Si hay paréntesis o comillas sin cerrar se muestra un aviso en rojo; el formateo se detiene cuando las comillas están abiertas.</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Ejemplos y notas</h3>
+                        <p>Prueba con:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">SELECT id, nombre FROM alumnos WHERE activo=1 AND nota&gt;=5 ORDER BY nombre;</pre>
+                        <p class="mt-2">El formateador es orientativo y no sustituye a un motor SQL: no valida tipos, nombres de tablas ni sintaxis específica de cada SGBD.</p>
+                    </article>
+                </div>
+            </section>
         </main>
 
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
@@ -103,49 +134,203 @@
     </footer>
 
     <script>
-        const KEYWORDS = ['SELECT','FROM','WHERE','AND','OR','JOIN','INNER','LEFT','RIGHT','FULL','OUTER','ON','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','CREATE TABLE','ALTER TABLE','DROP TABLE','DISTINCT','AS','UNION','ALL','CASE','WHEN','THEN','ELSE','END','BETWEEN','LIKE','IN','IS','NULL','NOT','EXISTS','COUNT','SUM','AVG','MIN','MAX'];
-        function formatear() {
-            let sql = document.getElementById('inputSql').value.trim();
-            if (!sql) { document.getElementById('outputSql').textContent = ''; return; }
-            // Validación básica de paréntesis
-            let depth = 0, ok = true;
-            for (const c of sql) { if (c === '(') depth++; else if (c === ')') { depth--; if (depth < 0) ok = false; } }
-            const val = document.getElementById('validacion');
-            if (!ok || depth !== 0) { val.textContent = '⚠ Posible error: paréntesis desbalanceados.'; val.className = 'font-mono text-xs text-rose-400'; }
-            else { val.textContent = '✓ Paréntesis balanceados.'; val.className = 'font-mono text-xs text-emerald-400'; }
+        const SQL_KEYWORDS = [
+            'INSERT INTO', 'DELETE FROM', 'CREATE TABLE', 'ALTER TABLE', 'DROP TABLE',
+            'GROUP BY', 'ORDER BY', 'LEFT JOIN', 'RIGHT JOIN', 'INNER JOIN', 'FULL JOIN', 'OUTER JOIN',
+            'SELECT', 'FROM', 'WHERE', 'AND', 'OR', 'JOIN', 'ON', 'HAVING', 'LIMIT', 'OFFSET',
+            'VALUES', 'UPDATE', 'SET', 'DISTINCT', 'AS', 'UNION', 'ALL', 'CASE', 'WHEN', 'THEN',
+            'ELSE', 'END', 'BETWEEN', 'LIKE', 'IN', 'IS', 'NULL', 'NOT', 'EXISTS', 'INSERT', 'INTO',
+            'DELETE', 'CREATE', 'ALTER', 'DROP', 'TABLE', 'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES',
+            'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'ASC', 'DESC'
+        ].sort((a, b) => b.length - a.length);
 
-            // Normalizar espacios
-            sql = sql.replace(/\s+/g, ' ').trim();
-            // Mayúsculas en keywords (aproximado)
-            KEYWORDS.sort((a,b)=>b.length-a.length).forEach(kw => {
-                const re = new RegExp('\\b' + kw.replace(/ /g,'\\s+') + '\\b', 'gi');
+        /**
+         * Sustituye cadenas, identificadores entrecomillados y comentarios por marcadores
+         * para que el formateo no altere su contenido.
+         */
+        function protegerSql(sql) {
+            const fragmentos = [];
+            let enmascarado = '';
+            const errores = [];
+            let i = 0;
+            const token = (idx) => '\u0001' + idx + '\u0001';
+
+            while (i < sql.length) {
+                const c = sql[i];
+                const siguiente = sql[i + 1];
+
+                // Comentario de línea --
+                if (c === '-' && siguiente === '-') {
+                    let j = i + 2;
+                    while (j < sql.length && sql[j] !== '\n' && sql[j] !== '\r') j++;
+                    const idx = fragmentos.length;
+                    fragmentos.push({ texto: sql.slice(i, j), sufijo: '\n' });
+                    enmascarado += token(idx);
+                    i = j;
+                    continue;
+                }
+
+                // Comentario de bloque /* ... */
+                if (c === '/' && siguiente === '*') {
+                    const fin = sql.indexOf('*/', i + 2);
+                    if (fin === -1) {
+                        errores.push('Comentario de bloque sin cerrar (falta */).');
+                        const idx = fragmentos.length;
+                        fragmentos.push({ texto: sql.slice(i), sufijo: '\n' });
+                        enmascarado += token(idx);
+                        i = sql.length;
+                    } else {
+                        const idx = fragmentos.length;
+                        fragmentos.push({ texto: sql.slice(i, fin + 2), sufijo: ' ' });
+                        enmascarado += token(idx);
+                        i = fin + 2;
+                    }
+                    continue;
+                }
+
+                // Cadenas y identificadores entrecomillados
+                if (c === "'" || c === '"' || c === '`') {
+                    const comilla = c;
+                    let j = i + 1;
+                    let cerrada = false;
+                    while (j < sql.length) {
+                        if (sql[j] === '\\' && comilla !== '`') { j += 2; continue; }
+                        if (sql[j] === comilla) {
+                            if (sql[j + 1] === comilla) { j += 2; continue; }
+                            cerrada = true;
+                            j++;
+                            break;
+                        }
+                        j++;
+                    }
+                    if (!cerrada) {
+                        errores.push(`Comilla ${comilla} sin cerrar.`);
+                    }
+                    const idx = fragmentos.length;
+                    fragmentos.push({ texto: sql.slice(i, j), sufijo: '' });
+                    enmascarado += token(idx);
+                    i = j;
+                    continue;
+                }
+
+                enmascarado += c;
+                i++;
+            }
+            return { enmascarado, fragmentos, errores };
+        }
+
+        function restaurarSql(texto, fragmentos) {
+            let out = texto;
+            fragmentos.forEach((f, idx) => {
+                out = out.replace('\u0001' + idx + '\u0001', f.texto + f.sufijo);
+            });
+            return out;
+        }
+
+        function escaparHtml(texto) {
+            return texto.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function formatear() {
+            const input = document.getElementById('inputSql');
+            const val = document.getElementById('validacion');
+            const out = document.getElementById('outputSql');
+            const raw = input.value.trim();
+
+            if (!raw) {
+                val.textContent = '';
+                val.className = 'font-mono text-xs min-h-[16px]';
+                out.textContent = '';
+                return;
+            }
+
+            const { enmascarado, fragmentos, errores } = protegerSql(raw);
+
+            // Validar paréntesis fuera de cadenas y comentarios.
+            let depth = 0;
+            let parentesisError = false;
+            for (const c of enmascarado) {
+                if (c === '(') depth++;
+                else if (c === ')') { depth--; if (depth < 0) { parentesisError = true; break; } }
+            }
+            if (depth !== 0) parentesisError = true;
+            if (parentesisError) errores.push('Paréntesis desbalanceados.');
+
+            if (errores.length > 0) {
+                val.textContent = '⚠ ' + errores.join(' ');
+                val.className = 'font-mono text-xs text-rose-400 min-h-[16px]';
+            } else {
+                val.textContent = '✓ Sintaxis básica correcta: paréntesis y comillas equilibrados.';
+                val.className = 'font-mono text-xs text-emerald-400 min-h-[16px]';
+            }
+
+            // Si hay comillas o comentarios sin cerrar, no se reformatea para no corromper la consulta.
+            if (errores.some(e => e.includes('sin cerrar'))) {
+                out.textContent = raw;
+                return;
+            }
+
+            let sql = enmascarado.replace(/\s+/g, ' ').trim();
+            // Punto y coma final: se eliminan los existentes y se añade uno solo al final.
+            sql = sql.replace(/;+\s*$/, '');
+
+            // Palabras clave a mayúsculas (solo fuera de fragmentos protegidos).
+            SQL_KEYWORDS.forEach(kw => {
+                const re = new RegExp('\\b' + kw.replace(/ /g, '\\s+') + '\\b', 'gi');
                 sql = sql.replace(re, kw);
             });
-            // Saltos de línea antes de cláusulas principales
-            sql = sql.replace(/\s+(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION|VALUES|SET)\b/g, '\n$1');
-            sql = sql.replace(/\s+(INNER|LEFT|RIGHT|FULL|OUTER|JOIN)\b/g, '\n  $1');
-            sql = sql.replace(/\s+(AND|OR)\b/g, '\n  $1');
-            // Indentación simple
-            const lines = sql.split('\n');
+
+            // Saltos de línea antes de cláusulas principales.
+            sql = sql.replace(/\s+(SELECT|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|OFFSET|UNION|VALUES|SET|INSERT INTO|UPDATE|DELETE FROM|CREATE TABLE|ALTER TABLE|DROP TABLE)\b/g, '\n$1');
+            sql = sql.replace(/\s+(INNER JOIN|LEFT JOIN|RIGHT JOIN|FULL JOIN|OUTER JOIN|JOIN)\b/g, '\n$1');
+            sql = sql.replace(/\s+(AND|OR)\b/g, '\n$1');
+
+            const lines = sql.split('\n').map(l => l.trim()).filter(Boolean);
             let indent = 0;
-            const out = lines.map(l => {
-                const t = l.trim();
-                if (t.startsWith(')')) indent = Math.max(0, indent-1);
-                const line = '  '.repeat(indent) + t;
-                if (t.endsWith('(')) indent++;
-                return line;
-            }).join('\n');
-            document.getElementById('outputSql').textContent = out + ';';
+            const formateadas = lines.map(linea => {
+                const leadingClose = (linea.match(/^\)+/) || [''])[0].length;
+                indent = Math.max(0, indent - leadingClose);
+                const salida = '  '.repeat(indent) + linea;
+                const sinCierresIniciales = linea.slice(leadingClose);
+                const abre = (sinCierresIniciales.match(/\(/g) || []).length;
+                const cierra = (sinCierresIniciales.match(/\)/g) || []).length;
+                indent = Math.max(0, indent + abre - cierra);
+                return salida;
+            });
+
+            let resultado = formateadas.join('\n').trim();
+            if (!resultado.endsWith(';')) resultado += ';';
+            resultado = restaurarSql(resultado, fragmentos);
+            out.textContent = resultado;
         }
-        function copiar() {
+
+        async function copiar() {
             const t = document.getElementById('outputSql').textContent;
-            navigator.clipboard.writeText(t);
+            const btn = document.getElementById('btnCopiarSql');
+            if (!t.trim()) {
+                const val = document.getElementById('validacion');
+                val.textContent = 'No hay resultado para copiar. Pulsa antes en Formatear.';
+                val.className = 'font-mono text-xs text-amber-400 min-h-[16px]';
+                return;
+            }
+            await copiarConFeedback(t, btn, '¡Copiado! ✓');
         }
+
         function limpiar() {
             document.getElementById('inputSql').value = '';
             document.getElementById('outputSql').textContent = '';
-            document.getElementById('validacion').textContent = '';
+            const val = document.getElementById('validacion');
+            val.textContent = '';
+            val.className = 'font-mono text-xs min-h-[16px]';
+            document.getElementById('inputSql').focus();
         }
+
+        document.getElementById('inputSql').addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                formatear();
+            }
+        });
     </script>
 </body>
 </html>

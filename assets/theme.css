@@ -1,0 +1,227 @@
+/* ==========================================================================
+   TDT Studio — Tema visual compartido
+   Se carga en todas las páginas del workspace (hub, herramientas y legales).
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #09090b !important;
+    color: #e4e4e7 !important;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+    width: 100%;
+    min-width: 320px;
+}
+
+code,
+pre,
+kbd,
+input,
+textarea,
+select,
+.font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Fondo técnico de cuadrícula con luz ambiental superior */
+.bg-grid-pattern {
+    background-image:
+        linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
+}
+
+.fade-in {
+    animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tarjetas con brillo suave */
+.card-glow {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-glow:hover {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 25px 50px -12px rgba(16, 185, 129, 0.08);
+}
+
+/* Barra de categorías con scroll horizontal discreto */
+.custom-h-scroll {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: safe center;
+}
+
+.custom-h-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.custom-h-scroll::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 9999px;
+}
+
+.custom-h-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 9999px;
+}
+
+.custom-h-scroll:hover,
+.custom-h-scroll:active,
+.custom-h-scroll:focus-within {
+    scrollbar-width: thin;
+    scrollbar-color: #27272a transparent;
+}
+
+.custom-h-scroll:hover::-webkit-scrollbar-thumb,
+.custom-h-scroll:active::-webkit-scrollbar-thumb,
+.custom-h-scroll:focus-within::-webkit-scrollbar-thumb {
+    background: #27272a;
+}
+
+.custom-h-scroll::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+}
+
+/* Scrollbars de bloques de código y áreas de texto */
+pre::-webkit-scrollbar,
+textarea::-webkit-scrollbar,
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+pre::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track,
+.custom-scroll::-webkit-scrollbar-track {
+    background: #09090b;
+    border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb,
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+}
+
+pre::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover,
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
+/* Resaltado de coincidencias en el validador regex */
+mark {
+    background: rgba(16, 185, 129, 0.35);
+    color: #e4e4e7;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Documentación por herramienta / sección
+   ========================================================================== */
+.docs-section {
+    scroll-margin-top: 6rem;
+}
+
+.docs-card {
+    background: rgba(24, 24, 27, 0.72);
+    border: 1px solid rgba(39, 39, 42, 0.9);
+    border-radius: 1rem;
+    padding: 1.1rem 1.25rem;
+}
+
+.docs-card h3 {
+    color: #f4f4f5;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+}
+
+.docs-card p,
+.docs-card li {
+    color: #a1a1aa;
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+.docs-card code {
+    color: #d4d4d8;
+    background: rgba(39, 39, 42, 0.7);
+    border: 1px solid rgba(63, 63, 70, 0.6);
+    border-radius: 0.35rem;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.75rem;
+}
+
+.docs-card ol,
+.docs-card ul {
+    padding-left: 1.1rem;
+}
+
+.docs-card ol {
+    list-style: decimal;
+}
+
+.docs-card ul {
+    list-style: disc;
+}
+
+.docs-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Feedback accesible en botones */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+}
+
+/* Mensajes de estado reutilizables */
+.status-ok { color: #34d399; }
+.status-warn { color: #fbbf24; }
+.status-error { color: #fb7185; }
+
+/* Evita que textos largos rompan los layouts en móvil */
+.break-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .fade-in { animation: none; }
+    .animate-ping { animation: none; }
+}

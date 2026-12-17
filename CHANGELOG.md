@@ -1,5 +1,24 @@
 # Changelog — TDT Studio
 
+## v1.12.0
+- **Rediseño visual unificado**: nuevo `assets/theme.css` (tema oscuro, scrollbars, foco, estilos de documentación) y `assets/common.js` (`copiarAlPortapapeles`, `copiarConFeedback`, `avisarBoton`, `descargarTexto`). Las 19 páginas usan ya estos recursos compartidos.
+- **Hub**: barra de búsqueda + carrusel de categorías con flechas accesibles fuera del scroll, scroll arrastrable con ratón/táctil, atajos `/` y `Esc`, tarjetas con enlace completo, etiquetas de categoría consistentes, fix de emojis/textos corruptos y colisión ruta/CTA, sección `#documentacion` con 6 tarjetas y contador de operativas.
+- **Documentación por herramienta**: sección `#documentacion` con guía de uso paso a paso, opciones, convenciones y limitaciones en las 12 herramientas, más `#recursos` en el hub.
+- **Correcciones en herramientas**:
+  - `conversor-bases`: parseo BigInt en tiempo real, prefijos/signos/guiones bajos, validación y estado inicial limpio.
+  - `formateador-sql`: respeta cadenas, identificadores entre comillas y comentarios; valida paréntesis/comillas; elimina `;` duplicados; copia con feedback y `Ctrl+Enter`.
+  - `validador-regex`: respeta el flag `global`, evita bucles con coincidencias vacías, limita a 1000 resultados, resaltado seguro y flags `i`/`m`.
+  - `subnetting`: valida octetos 0-255 y CIDR 0-32, acepta prefijo `/`, cálculo en vivo y notas RFC 3021 para `/31` y `/32`.
+  - `pomodoro`: cambio de modo reinicia el intervalo, estados de botón accesibles, clamp a cero y sesiones solo completadas.
+  - `calculadora-notas`: filas construidas con DOM seguro, validación 0-10 y pesos > 0, Enter en simulador y limpieza coherente.
+  - `generador-gitignore`: regeneración automática al marcar opciones, copiar con aviso si no hay selección, marcar todo/limpiar.
+  - `generador-readme`: generación en vivo, copiar con feedback, cargar ejemplo/limpiar y etiquetas accesibles.
+  - `generador-java`: filas renderizadas con DOM seguro, saneado de clases/campos/paquetes, nombres duplicados, pluralización JPA correcta y descarga/copia robustas.
+  - `formateador-json`: generación correcta de subclases/interfaces para objetos y arrays de objetos en Java, Dart y TypeScript, sanitizado de claves, imports necesarios, tabs accesibles, copia con feedback y layout estándar.
+  - `conversor-sql`: singularización mejorada, soporte de `CONSTRAINT ... PRIMARY KEY` y FKs, saneado de identificadores/paquetes, `@ManyToOne`/`@JoinColumn`, copia/descarga robustas y layout estándar.
+  - `generador-crud`: parser ignora `static` y comentarios en línea, pluralización correcta, getter de clave generada según tipo, búsqueda SQL por tipo, caso de un solo campo, copia/descarga robustas y layout estándar.
+- **Páginas legales y auxiliares**: adaptadas al tema compartido.
+
 ## v1.11.3
 - Tarjeta "Apoya a los creadores" al final con descripción y botones Wuolah/Gumroad; enlaces retirados del footer.
 

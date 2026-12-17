@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, input, textarea, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -59,22 +53,64 @@
             </div>
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-4">
                 <div class="grid sm:grid-cols-2 gap-3">
-                    <input id="nombre" placeholder="Nombre del proyecto" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
-                    <input id="autor" placeholder="Autor" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    <input id="nombre" oninput="generar()" aria-label="Nombre del proyecto" placeholder="Nombre del proyecto" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    <input id="autor" oninput="generar()" aria-label="Autor" placeholder="Autor" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
                 </div>
-                <textarea id="desc" rows="3" placeholder="Descripción breve" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
+                <textarea id="desc" rows="3" oninput="generar()" aria-label="Descripción breve" placeholder="Descripción breve" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
                 <div class="grid sm:grid-cols-2 gap-3">
-                    <input id="stack" placeholder="Stack (Java, Spring, MySQL...)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
-                    <input id="licencia" placeholder="Licencia (MIT, Apache...)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    <input id="stack" oninput="generar()" aria-label="Stack tecnológico" placeholder="Stack (Java, Spring, MySQL...)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    <input id="licencia" oninput="generar()" aria-label="Licencia" placeholder="Licencia (MIT, Apache...)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
                 </div>
-                <textarea id="instalacion" rows="3" placeholder="Pasos de instalación" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
-                <textarea id="uso" rows="3" placeholder="Ejemplo de uso" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
+                <textarea id="instalacion" rows="3" oninput="generar()" aria-label="Pasos de instalación" placeholder="Pasos de instalación" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
+                <textarea id="uso" rows="3" oninput="generar()" aria-label="Ejemplo de uso" placeholder="Ejemplo de uso" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70"></textarea>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="generar()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Generar README</button>
-                    <button onclick="copiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar</button>
+                    <button type="button" onclick="generar()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Generar README</button>
+                    <button type="button" onclick="copiar()" id="btnCopiar" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar</button>
+                    <button type="button" onclick="cargarEjemplo()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Cargar ejemplo</button>
+                    <button type="button" onclick="limpiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Limpiar</button>
                 </div>
-                <pre id="output" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-200 overflow-x-auto leading-relaxed min-h-[200px]"></pre>
+                <pre id="output" aria-live="polite" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-200 overflow-x-auto leading-relaxed min-h-[200px]"></pre>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Generador de README.md</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Rellena el nombre del proyecto, autor y descripción breve.</li>
+                            <li><span class="docs-step">2</span> Añade stack, licencia, pasos de instalación y ejemplo de uso (opcionales).</li>
+                            <li><span class="docs-step">3</span> El Markdown se actualiza mientras escribes; pulsa <code>Copiar</code> y pégalo en <code>README.md</code>.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>📄 Secciones que genera</h3>
+                        <ul class="space-y-1">
+                            <li><code># Nombre</code> y la descripción como primer párrafo.</li>
+                            <li><code>## Stack</code> si indicas tecnologías.</li>
+                            <li><code>## Instalación</code> y <code>## Uso</code> con bloques de código <code>bash</code>.</li>
+                            <li><code>## Licencia</code> (MIT por defecto) y <code>## Autor</code> si lo rellenas.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>✍️ Formato Markdown</h3>
+                        <p>El contenido escrito en los campos se inserta tal cual en el documento. Puedes usar listas, negritas o varios comandos separados por saltos de línea en Instalación y Uso.</p>
+                        <p class="mt-2">Si dejas un campo vacío, su sección se omite automáticamente para no dejar apartados sin contenido.</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Notas</h3>
+                        <ul class="space-y-1">
+                            <li><code>Cargar ejemplo</code> rellena el formulario con un proyecto de muestra; <code>Limpiar</code> restablece los campos y el resultado.</li>
+                            <li>El README generado es un punto de partida: revísalo y añádelo a tu repositorio antes de publicarlo.</li>
+                            <li>Todo el proceso ocurre en tu navegador; no se envía información a ningún servidor.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
         </main>
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
             <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
@@ -108,6 +144,7 @@
             const licencia = document.getElementById('licencia').value.trim() || 'MIT';
             const instalacion = document.getElementById('instalacion').value.trim();
             const uso = document.getElementById('uso').value.trim();
+
             let md = `# ${nombre}\n\n`;
             if (desc) md += `${desc}\n\n`;
             if (stack) md += `## Stack\n\n${stack}\n\n`;
@@ -117,7 +154,30 @@
             if (autor) md += `\n## Autor\n\n${autor}\n`;
             document.getElementById('output').textContent = md;
         }
-        function copiar() { navigator.clipboard.writeText(document.getElementById('output').textContent); }
+
+        async function copiar() {
+            await copiarConFeedback(document.getElementById('output').textContent, document.getElementById('btnCopiar'), '¡Copiado! ✓');
+        }
+
+        function cargarEjemplo() {
+            document.getElementById('nombre').value = 'Gestor de Tareas DAM';
+            document.getElementById('autor').value = 'Tu Nombre';
+            document.getElementById('desc').value = 'Aplicación de escritorio para gestionar tareas y proyectos, desarrollada como proyecto de DAM.';
+            document.getElementById('stack').value = 'Java 21, Swing, MySQL 8, Maven';
+            document.getElementById('licencia').value = 'MIT';
+            document.getElementById('instalacion').value = 'git clone https://github.com/usuario/gestor-tareas.git\ncd gestor-tareas\nmvn clean package';
+            document.getElementById('uso').value = 'java -jar target/gestor-tareas.jar';
+            generar();
+        }
+
+        function limpiar() {
+            ['nombre', 'autor', 'desc', 'stack', 'licencia', 'instalacion', 'uso'].forEach(id => {
+                document.getElementById(id).value = '';
+            });
+            generar();
+            document.getElementById('nombre').focus();
+        }
+
         generar();
     </script>
 </body>

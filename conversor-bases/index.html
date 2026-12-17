@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, input, textarea, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -58,30 +52,84 @@
                 <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">Convierte al instante entre decimal, binario, octal y hexadecimal.</p>
             </div>
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-4">
-                <input id="numInput" type="text" placeholder="Ej: 255 o 0xFF o 11111111" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
-                <div class="grid sm:grid-cols-2 gap-3">
-                    <select id="fromBase" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm font-mono text-white">
-                        <option value="10">Decimal (10)</option>
-                        <option value="2">Binario (2)</option>
-                        <option value="8">Octal (8)</option>
-                        <option value="16">Hexadecimal (16)</option>
-                    </select>
-                    <select id="toBase" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm font-mono text-white">
-                        <option value="2">Binario (2)</option>
-                        <option value="8">Octal (8)</option>
-                        <option value="10">Decimal (10)</option>
-                        <option value="16">Hexadecimal (16)</option>
-                    </select>
+                <div>
+                    <label for="numInput" class="font-mono text-[11px] text-zinc-400 uppercase mb-1.5 block">Número a convertir</label>
+                    <input id="numInput" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Ej: 255, 0xFF, 0b11111111 o -1010" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70" aria-label="Número a convertir">
+                    <div class="flex flex-wrap gap-2 mt-2.5 font-mono text-[11px]">
+                        <button type="button" onclick="cargarEjemplo('255')" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 px-2.5 py-1 rounded-lg transition">255 (dec)</button>
+                        <button type="button" onclick="cargarEjemplo('0xFF')" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 px-2.5 py-1 rounded-lg transition">0xFF (hex)</button>
+                        <button type="button" onclick="cargarEjemplo('0b10101010')" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 px-2.5 py-1 rounded-lg transition">0b10101010 (bin)</button>
+                    </div>
                 </div>
-                <button onclick="convertir()" class="w-full font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Convertir</button>
-                <div id="resultado" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-sm font-mono text-emerald-400 min-h-[48px] break-all"></div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="fromBase" class="font-mono text-[11px] text-zinc-400 uppercase mb-1.5 block">Base de origen</label>
+                        <select id="fromBase" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                            <option value="10">Decimal (10)</option>
+                            <option value="2">Binario (2)</option>
+                            <option value="8">Octal (8)</option>
+                            <option value="16">Hexadecimal (16)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="toBase" class="font-mono text-[11px] text-zinc-400 uppercase mb-1.5 block">Base de destino</label>
+                        <select id="toBase" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                            <option value="2">Binario (2)</option>
+                            <option value="8">Octal (8)</option>
+                            <option value="10">Decimal (10)</option>
+                            <option value="16">Hexadecimal (16)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" onclick="convertir()" class="w-full font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Convertir</button>
+                <div id="resultado" aria-live="polite" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-sm font-mono text-zinc-400 min-h-[48px] break-all"></div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
-                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">DEC</p><p id="dec" class="text-white"></p></div>
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">DEC</p><p id="dec" class="text-white break-all"></p></div>
                     <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">BIN</p><p id="bin" class="text-white break-all"></p></div>
-                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">OCT</p><p id="oct" class="text-white"></p></div>
-                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">HEX</p><p id="hex" class="text-white"></p></div>
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">OCT</p><p id="oct" class="text-white break-all"></p></div>
+                    <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-2"><p class="text-zinc-500">HEX</p><p id="hex" class="text-white break-all"></p></div>
                 </div>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Conversor de bases</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Escribe el número en el campo superior.</li>
+                            <li><span class="docs-step">2</span> Selecciona la base de origen y la base de destino.</li>
+                            <li><span class="docs-step">3</span> El resultado se actualiza en tiempo real mientras escribes o cambias las bases.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔢 Bases soportadas</h3>
+                        <ul class="space-y-1">
+                            <li><code>Decimal (10)</code>: dígitos <code>0-9</code>.</li>
+                            <li><code>Binario (2)</code>: dígitos <code>0-1</code>.</li>
+                            <li><code>Octal (8)</code>: dígitos <code>0-7</code>.</li>
+                            <li><code>Hexadecimal (16)</code>: dígitos <code>0-9</code> y letras <code>A-F</code> (mayúsculas o minúsculas).</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🏷️ Prefijos y signos</h3>
+                        <p>Puedes escribir prefijos para indicar la base sin cambiar el selector: <code>0x</code> (hex), <code>0b</code> (bin), <code>0o</code> (octal) y <code>0d</code> (decimal). Si hay prefijo, tiene prioridad sobre la base de origen.</p>
+                        <p class="mt-2">Se admiten signos <code>+</code> / <code>-</code> y guiones bajos como separadores (<code>1111_0000</code>).</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Notas y precisión</h3>
+                        <ul class="space-y-1">
+                            <li>Los cálculos usan <code>BigInt</code>, por lo que no se pierde precisión con números grandes.</li>
+                            <li>Si un dígito no pertenece a la base indicada se muestra un error y se limpian los resultados.</li>
+                            <li>Todo el proceso ocurre en tu navegador; no se envía nada a ningún servidor.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
         </main>
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
             <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
@@ -107,38 +155,107 @@
         </div>
     </footer>
     <script>
+        const BASES_VALIDAS = {
+            2: '0123456789', // se recorta a los primeros N caracteres
+            8: '0123456789',
+            10: '0123456789',
+            16: '0123456789abcdef'
+        };
+
+        function cargarEjemplo(valor) {
+            const input = document.getElementById('numInput');
+            input.value = valor;
+            convertir();
+            input.focus();
+        }
+
+        /**
+         * Convierte un texto a BigInt según la base indicada.
+         * Devuelve { vacio } | { error } | { valor, baseDetectada }.
+         */
+        function parsearNumero(raw, base) {
+            let s = raw.trim().replace(/[\s_]/g, '');
+            if (!s) return { vacio: true };
+
+            let signo = 1n;
+            if (s[0] === '+' || s[0] === '-') {
+                if (s[0] === '-') signo = -1n;
+                s = s.slice(1);
+            }
+
+            let baseDetectada = null;
+            if (/^0x/i.test(s)) { baseDetectada = 16; s = s.slice(2); }
+            else if (/^0b/i.test(s)) { baseDetectada = 2; s = s.slice(2); }
+            else if (/^0o/i.test(s)) { baseDetectada = 8; s = s.slice(2); }
+            else if (/^0d/i.test(s)) { baseDetectada = 10; s = s.slice(2); }
+
+            const baseEfectiva = baseDetectada || base;
+            if (!s) return { error: 'Escribe los dígitos del número después del prefijo.' };
+
+            const alfabeto = BASES_VALIDAS[baseEfectiva].slice(0, baseEfectiva);
+            let valor = 0n;
+            const bigBase = BigInt(baseEfectiva);
+            for (const ch of s.toLowerCase()) {
+                const digito = alfabeto.indexOf(ch);
+                if (digito === -1) {
+                    const nombre = baseEfectiva === 2 ? 'binaria' : baseEfectiva === 8 ? 'octal' : baseEfectiva === 10 ? 'decimal' : 'hexadecimal';
+                    return { error: `"${raw.trim()}" no es un número válido en base ${baseEfectiva} (${nombre}).` };
+                }
+                valor = valor * bigBase + BigInt(digito);
+            }
+            return { valor: valor * signo, baseDetectada };
+        }
+
+        function mostrarError(res, mensaje) {
+            res.textContent = mensaje;
+            res.className = 'bg-zinc-950 border border-rose-800 rounded-xl p-3.5 text-sm font-mono text-rose-400 min-h-[48px] break-all';
+            ['dec', 'bin', 'oct', 'hex'].forEach(id => { document.getElementById(id).textContent = ''; });
+        }
+
         function convertir() {
-            const raw = document.getElementById('numInput').value.trim();
+            const raw = document.getElementById('numInput').value;
             const from = parseInt(document.getElementById('fromBase').value, 10);
             const to = parseInt(document.getElementById('toBase').value, 10);
             const res = document.getElementById('resultado');
-            try {
-                let n;
-                if (from === 16) n = BigInt('0x' + raw.replace(/^0x/i, ''));
-                else if (from === 2) n = BigInt('0b' + raw.replace(/^0b/i, ''));
-                else if (from === 8) n = BigInt('0o' + raw.replace(/^0o/i, ''));
-                else n = BigInt(raw);
-                const decStr = n.toString(10);
-                const binStr = n.toString(2);
-                const octStr = n.toString(8);
-                const hexStr = n.toString(16).toUpperCase();
-                document.getElementById('dec').textContent = decStr;
-                document.getElementById('bin').textContent = binStr;
-                document.getElementById('oct').textContent = octStr;
-                document.getElementById('hex').textContent = hexStr;
-                let out;
-                if (to === 10) out = decStr;
-                else if (to === 2) out = binStr;
-                else if (to === 8) out = octStr;
-                else out = hexStr;
-                res.textContent = out;
-                res.className = 'bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-sm font-mono text-emerald-400 min-h-[48px] break-all';
-            } catch (e) {
-                res.textContent = 'Entrada no válida para la base seleccionada.';
-                res.className = 'bg-zinc-950 border border-rose-800 rounded-xl p-3.5 text-sm font-mono text-rose-400 min-h-[48px] break-all';
+            const parsed = parsearNumero(raw, from);
+
+            if (parsed.vacio) {
+                res.textContent = 'Introduce un número para convertirlo. Ej: 255, 0xFF o 0b1010.';
+                res.className = 'bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-sm font-mono text-zinc-400 min-h-[48px] break-all';
+                ['dec', 'bin', 'oct', 'hex'].forEach(id => { document.getElementById(id).textContent = ''; });
+                return;
             }
+            if (parsed.error) {
+                mostrarError(res, parsed.error);
+                return;
+            }
+
+            const n = parsed.valor;
+            const decStr = n.toString(10);
+            const binStr = n.toString(2);
+            const octStr = n.toString(8);
+            const hexStr = n.toString(16).toUpperCase();
+            document.getElementById('dec').textContent = decStr;
+            document.getElementById('bin').textContent = binStr;
+            document.getElementById('oct').textContent = octStr;
+            document.getElementById('hex').textContent = hexStr;
+
+            let out;
+            if (to === 10) out = decStr;
+            else if (to === 2) out = binStr;
+            else if (to === 8) out = octStr;
+            else out = hexStr;
+
+            const notaPrefijo = parsed.baseDetectada && parsed.baseDetectada !== from
+                ? ` (prefijo detectado: base ${parsed.baseDetectada})`
+                : '';
+            res.textContent = out + notaPrefijo;
+            res.className = 'bg-zinc-950 border border-emerald-800/70 rounded-xl p-3.5 text-sm font-mono text-emerald-400 min-h-[48px] break-all';
         }
+
         document.getElementById('numInput').addEventListener('input', convertir);
+        document.getElementById('fromBase').addEventListener('change', convertir);
+        document.getElementById('toBase').addEventListener('change', convertir);
         convertir();
     </script>
 </body>

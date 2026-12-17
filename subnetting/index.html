@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, input, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -59,12 +53,63 @@
             </div>
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-4">
                 <div class="grid sm:grid-cols-2 gap-3">
-                    <input id="ip" value="192.168.1.0" placeholder="IP (ej: 192.168.1.0)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
-                    <input id="cidr" value="24" placeholder="CIDR (ej: 24)" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    <div>
+                        <label for="ip" class="font-mono text-[11px] text-zinc-400 uppercase mb-1.5 block">Dirección IPv4</label>
+                        <input id="ip" value="192.168.1.0" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="IP (ej: 192.168.1.0)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    </div>
+                    <div>
+                        <label for="cidr" class="font-mono text-[11px] text-zinc-400 uppercase mb-1.5 block">Prefijo CIDR (0-32)</label>
+                        <input id="cidr" value="24" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="CIDR (ej: 24)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500/70">
+                    </div>
                 </div>
-                <button onclick="calcular()" class="w-full font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Calcular</button>
-                <div id="resultado" class="space-y-2 text-sm font-mono"></div>
+                <button type="button" onclick="calcular()" class="w-full font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Calcular</button>
+                <div id="resultado" aria-live="polite" class="space-y-2 text-sm font-mono"></div>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Subnetting IPv4</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Escribe una IPv4 válida (cada octeto entre 0 y 255).</li>
+                            <li><span class="docs-step">2</span> Indica el prefijo CIDR entre 0 y 32 (puedes escribir <code>24</code> o <code>/24</code>).</li>
+                            <li><span class="docs-step">3</span> Pulsa <code>Calcular</code> o Enter para obtener red, máscara, wildcard, broadcast y rango de hosts.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>📐 Cálculos que muestra</h3>
+                        <ul class="space-y-1">
+                            <li><strong class="text-zinc-300">Red:</strong> IP AND máscara, expresada como <code>red/CIDR</code>.</li>
+                            <li><strong class="text-zinc-300">Máscara y wildcard:</strong> máscara de subred y su complemento.</li>
+                            <li><strong class="text-zinc-300">Broadcast:</strong> red OR wildcard.</li>
+                            <li><strong class="text-zinc-300">Hosts utilizables:</strong> primer y último host, y total de hosts.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔍 Validación y casos especiales</h3>
+                        <ul class="space-y-1">
+                            <li>Se rechazan IPs con octetos mayores que 255 o formato incorrecto y CIDR fuera de rango.</li>
+                            <li><code>/32</code>: una sola dirección (host único).</li>
+                            <li><code>/31</code>: enlace punto a punto (RFC 3021), 2 direcciones utilizables; no se restan red y broadcast.</li>
+                            <li><code>/0</code>: toda la red IPv4; el número de hosts es muy grande y puede superar la precisión segura de JavaScript en el cálculo final.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Ejemplo</h3>
+                        <pre class="mt-1 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">IP:   192.168.1.130
+CIDR: 26
+Red:  192.168.1.128/26
+Máscara: 255.255.255.192
+Broadcast: 192.168.1.191
+Hosts: 62 (192.168.1.129 - 192.168.1.190)</pre>
+                    </article>
+                </div>
+            </section>
         </main>
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
             <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
@@ -90,20 +135,34 @@
         </div>
     </footer>
     <script>
-        function ipToInt(ip) {
-            return ip.split('.').reduce((acc, oct) => (acc << 8) + parseInt(oct, 10), 0) >>> 0;
+        function esIpv4Valida(ip) {
+            const partes = ip.split('.');
+            if (partes.length !== 4) return false;
+            return partes.every(p => /^\d{1,3}$/.test(p) && Number(p) >= 0 && Number(p) <= 255);
         }
+
+        function ipToInt(ip) {
+            return ip.split('.').reduce((acc, oct) => ((acc << 8) + parseInt(oct, 10)) >>> 0, 0);
+        }
+
         function intToIp(n) {
             return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
         }
+
         function calcular() {
             const ip = document.getElementById('ip').value.trim();
-            const cidr = parseInt(document.getElementById('cidr').value, 10);
+            let cidrRaw = document.getElementById('cidr').value.trim();
+            if (cidrRaw.startsWith('/')) cidrRaw = cidrRaw.slice(1);
             const out = document.getElementById('resultado');
-            if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip) || isNaN(cidr) || cidr < 0 || cidr > 32) {
-                out.innerHTML = '<p class="text-rose-400">IP o CIDR inválido.</p>';
+
+            const cidrValido = /^\d{1,2}$/.test(cidrRaw);
+            const cidr = cidrValido ? parseInt(cidrRaw, 10) : NaN;
+
+            if (!esIpv4Valida(ip) || !cidrValido || cidr < 0 || cidr > 32) {
+                out.innerHTML = '<p class="text-rose-400 bg-zinc-950 border border-rose-800/70 rounded-xl p-3.5">⚠ IP o CIDR inválido. Revisa que cada octeto esté entre 0 y 255 y el prefijo entre 0 y 32.</p>';
                 return;
             }
+
             const ipInt = ipToInt(ip);
             const mask = cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0;
             const network = (ipInt & mask) >>> 0;
@@ -112,6 +171,7 @@
             const lastHost = cidr >= 31 ? broadcast : broadcast - 1;
             const hosts = cidr >= 31 ? (cidr === 32 ? 1 : 2) : Math.pow(2, 32 - cidr) - 2;
             const wildcard = (~mask) >>> 0;
+
             const rows = [
                 ['Dirección de red', intToIp(network) + '/' + cidr],
                 ['Máscara de subred', intToIp(mask)],
@@ -119,10 +179,23 @@
                 ['Broadcast', intToIp(broadcast)],
                 ['Primer host', intToIp(firstHost)],
                 ['Último host', intToIp(lastHost)],
-                ['Hosts utilizables', hosts.toLocaleString()],
+                ['Hosts utilizables', hosts.toLocaleString('es-ES')]
             ];
-            out.innerHTML = rows.map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-zinc-800/60 py-1.5"><span class="text-zinc-400">${k}</span><span class="text-emerald-400">${v}</span></div>`).join('');
+            let html = rows.map(([k, v]) => `<div class="flex justify-between gap-4 border-b border-zinc-800/60 py-1.5"><span class="text-zinc-400">${k}</span><span class="text-emerald-400 text-right break-all">${v}</span></div>`).join('');
+            if (cidr === 31) {
+                html += '<p class="text-[11px] text-amber-400/90 pt-2">Nota: /31 se usa en enlaces punto a punto (RFC 3021); ambas direcciones son utilizables.</p>';
+            } else if (cidr === 32) {
+                html += '<p class="text-[11px] text-amber-400/90 pt-2">Nota: /32 identifica un único host.</p>';
+            }
+            out.innerHTML = html;
         }
+
+        ['ip', 'cidr'].forEach(id => {
+            document.getElementById(id).addEventListener('input', calcular);
+            document.getElementById(id).addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') calcular();
+            });
+        });
         calcular();
     </script>
 </body>

@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -90,20 +84,61 @@
                 <div class="grid sm:grid-cols-2 gap-4 pt-2">
                     <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4">
                         <p class="font-mono text-[11px] text-zinc-400 uppercase mb-1">Media ponderada</p>
-                        <p id="media" class="text-3xl font-extrabold text-white">—</p>
-                        <p id="estado" class="text-xs text-zinc-400 mt-1"></p>
+                        <p id="media" aria-live="polite" class="text-3xl font-extrabold text-white">—</p>
+                        <p id="estado" aria-live="polite" class="text-xs text-zinc-400 mt-1"></p>
                     </div>
                     <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
                         <p class="font-mono text-[11px] text-zinc-400 uppercase">Simulador</p>
                         <div class="flex gap-2">
-                            <input id="pesoRestante" type="number" step="0.1" min="0" placeholder="Peso restante" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
-                            <input id="mediaObjetivo" type="number" step="0.1" min="0" max="10" placeholder="Media objetivo" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                            <input id="pesoRestante" type="number" step="0.1" min="0" inputmode="decimal" aria-label="Peso o créditos restantes" placeholder="Peso restante" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
+                            <input id="mediaObjetivo" type="number" step="0.1" min="0" max="10" inputmode="decimal" aria-label="Media objetivo (0 a 10)" placeholder="Media objetivo" class="w-1/2 bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-xs font-mono text-white">
                         </div>
-                        <button onclick="simular()" class="w-full font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-3 py-2 rounded-lg border border-zinc-700 transition">Calcular nota necesaria</button>
-                        <p id="simResult" class="text-xs text-zinc-300 font-mono"></p>
+                        <button type="button" onclick="simular()" class="w-full font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-3 py-2 rounded-lg border border-zinc-700 transition">Calcular nota necesaria</button>
+                        <p id="simResult" aria-live="polite" class="text-xs text-zinc-300 font-mono min-h-[16px]"></p>
                     </div>
                 </div>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Calculadora de Nota Media Ponderada</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Escribe el nombre del módulo, su nota (0 a 10) y su peso o créditos ECTS.</li>
+                            <li><span class="docs-step">2</span> Añade tantos módulos como necesites con <code>+ Añadir módulo</code>. La media se recalcula automáticamente.</li>
+                            <li><span class="docs-step">3</span> Para simular, indica el peso que falta por evaluar y la media objetivo; pulsa <code>Calcular nota necesaria</code>.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🧮 Fórmula de la media</h3>
+                        <p>La media ponderada es:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">media = Σ(nota × peso) / Σ(peso)</pre>
+                        <p class="mt-2">Un módulo con peso 8 cuenta el doble que uno con peso 4. Si todos los pesos son iguales, la media es la media aritmética simple.</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🎯 Simulador de nota necesaria</h3>
+                        <p>Con la suma actual <code>Σ(nota × peso)</code> y el peso restante, calcula la nota que necesitarías en la parte pendiente para alcanzar la media objetivo:</p>
+                        <pre class="mt-2 bg-zinc-950 border border-zinc-800 rounded-lg p-2.5 text-[11px] text-zinc-300 overflow-x-auto">nota = (objetivo × (pesoActual + pesoRestante) - Σ(nota × peso)) / pesoRestante</pre>
+                        <ul class="mt-2 space-y-1">
+                            <li>Si el resultado supera 10, avisa de que es imposible con ese peso.</li>
+                            <li>Si es menor que 0, ya alcanzas el objetivo sin necesidad de nota adicional.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>✅ Validaciones y notas</h3>
+                        <ul class="space-y-1">
+                            <li>Solo se tienen en cuenta filas con nota entre 0 y 10 y peso mayor que 0.</li>
+                            <li><code>Cargar ejemplo DAM</code> rellena cinco módulos de muestra; <code>Limpiar</code> vacía la tabla y el simulador.</li>
+                            <li>Los cálculos son locales y orientativos: confirma siempre las reglas de ponderación de tu centro.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
         </main>
 
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
@@ -135,68 +170,142 @@
 
     <script>
         let contador = 0;
-        function agregarFila(nombre='', nota='', peso='') {
+
+        function crearInput(clase, tipo, valor, ariaLabel, extraAttrs) {
+            const input = document.createElement('input');
+            input.className = clase;
+            input.type = tipo;
+            input.value = valor;
+            input.setAttribute('aria-label', ariaLabel);
+            if (extraAttrs) {
+                Object.entries(extraAttrs).forEach(([k, v]) => input.setAttribute(k, v));
+            }
+            return input;
+        }
+
+        function agregarFila(nombre = '', nota = '', peso = '') {
             contador++;
             const id = contador;
             const tr = document.createElement('tr');
             tr.className = 'border-b border-zinc-800/50';
-            tr.innerHTML = `
-                <td class="py-2 pr-2"><input data-id="${id}" class="mod-nombre w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white" value="${nombre}"></td>
-                <td class="py-2 pr-2"><input data-id="${id}" type="number" step="0.1" min="0" max="10" class="mod-nota w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white" value="${nota}" oninput="calcular()"></td>
-                <td class="py-2 pr-2"><input data-id="${id}" type="number" step="0.1" min="0" class="mod-peso w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white" value="${peso}" oninput="calcular()"></td>
-                <td class="py-2"><button onclick="eliminarFila(this)" class="text-rose-400 hover:text-rose-300 font-mono text-xs">✕</button></td>
-            `;
+
+            const tdNombre = document.createElement('td');
+            tdNombre.className = 'py-2 pr-2';
+            const inputNombre = crearInput(
+                'mod-nombre w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'text', nombre, 'Nombre del módulo', { placeholder: 'Módulo', autocomplete: 'off' }
+            );
+            inputNombre.dataset.id = id;
+            inputNombre.addEventListener('input', calcular);
+            tdNombre.appendChild(inputNombre);
+
+            const tdNota = document.createElement('td');
+            tdNota.className = 'py-2 pr-2';
+            const inputNota = crearInput(
+                'mod-nota w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'number', nota, 'Nota del módulo (0 a 10)', { step: '0.1', min: '0', max: '10', inputmode: 'decimal', placeholder: '0-10' }
+            );
+            inputNota.dataset.id = id;
+            inputNota.addEventListener('input', calcular);
+            tdNota.appendChild(inputNota);
+
+            const tdPeso = document.createElement('td');
+            tdPeso.className = 'py-2 pr-2';
+            const inputPeso = crearInput(
+                'mod-peso w-full bg-zinc-950 border border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-mono text-white',
+                'number', peso, 'Peso o créditos del módulo', { step: '0.1', min: '0', inputmode: 'decimal', placeholder: 'Créditos' }
+            );
+            inputPeso.dataset.id = id;
+            inputPeso.addEventListener('input', calcular);
+            tdPeso.appendChild(inputPeso);
+
+            const tdAccion = document.createElement('td');
+            tdAccion.className = 'py-2';
+            const btnEliminar = document.createElement('button');
+            btnEliminar.type = 'button';
+            btnEliminar.className = 'text-rose-400 hover:text-rose-300 font-mono text-xs px-1';
+            btnEliminar.title = 'Eliminar módulo';
+            btnEliminar.setAttribute('aria-label', 'Eliminar módulo');
+            btnEliminar.textContent = '✕';
+            btnEliminar.addEventListener('click', () => eliminarFila(btnEliminar));
+            tdAccion.appendChild(btnEliminar);
+
+            tr.append(tdNombre, tdNota, tdPeso, tdAccion);
             document.getElementById('filas').appendChild(tr);
             calcular();
         }
+
         function eliminarFila(btn) {
             btn.closest('tr').remove();
             calcular();
         }
-        function calcular() {
+
+        function recogerDatos() {
             const notas = document.querySelectorAll('.mod-nota');
             const pesos = document.querySelectorAll('.mod-peso');
-            let sumNP = 0, sumP = 0;
+            let sumNP = 0;
+            let sumP = 0;
+            let hayInvalidos = false;
             notas.forEach((n, i) => {
-                const nota = parseFloat(n.value);
-                const peso = parseFloat(pesos[i].value);
-                if (!isNaN(nota) && !isNaN(peso) && peso > 0) {
+                const notaTexto = n.value.trim();
+                const pesoTexto = pesos[i].value.trim();
+                const nota = parseFloat(notaTexto);
+                const peso = parseFloat(pesoTexto);
+                if (notaTexto !== '' && (isNaN(nota) || nota < 0 || nota > 10)) hayInvalidos = true;
+                if (pesoTexto !== '' && (isNaN(peso) || peso < 0)) hayInvalidos = true;
+                if (!isNaN(nota) && !isNaN(peso) && peso > 0 && nota >= 0 && nota <= 10) {
                     sumNP += nota * peso;
                     sumP += peso;
                 }
             });
+            return { sumNP, sumP, hayInvalidos };
+        }
+
+        function calcular() {
+            const { sumNP, sumP, hayInvalidos } = recogerDatos();
             const mediaEl = document.getElementById('media');
             const estadoEl = document.getElementById('estado');
             if (sumP > 0) {
                 const media = sumNP / sumP;
                 mediaEl.textContent = media.toFixed(2);
-                estadoEl.textContent = media >= 5 ? '✅ Aprobado' : '❌ Suspenso';
-                estadoEl.className = media >= 5 ? 'text-xs text-emerald-400 mt-1' : 'text-xs text-rose-400 mt-1';
+                if (hayInvalidos) {
+                    estadoEl.textContent = '⚠ Revisa valores fuera de rango (nota 0-10, peso > 0)';
+                    estadoEl.className = 'text-xs text-amber-400 mt-1';
+                } else {
+                    estadoEl.textContent = media >= 5 ? '✅ Aprobado' : '❌ Suspenso';
+                    estadoEl.className = media >= 5 ? 'text-xs text-emerald-400 mt-1' : 'text-xs text-rose-400 mt-1';
+                }
             } else {
                 mediaEl.textContent = '—';
-                estadoEl.textContent = 'Introduce notas y pesos';
-                estadoEl.className = 'text-xs text-zinc-400 mt-1';
+                estadoEl.textContent = hayInvalidos ? '⚠ Revisa notas (0-10) y pesos (>0)' : 'Introduce notas y pesos';
+                estadoEl.className = hayInvalidos ? 'text-xs text-amber-400 mt-1' : 'text-xs text-zinc-400 mt-1';
             }
         }
+
         function simular() {
-            const notas = document.querySelectorAll('.mod-nota');
-            const pesos = document.querySelectorAll('.mod-peso');
-            let sumNP = 0, sumP = 0;
-            notas.forEach((n, i) => {
-                const nota = parseFloat(n.value);
-                const peso = parseFloat(pesos[i].value);
-                if (!isNaN(nota) && !isNaN(peso) && peso > 0) { sumNP += nota * peso; sumP += peso; }
-            });
+            const { sumNP, sumP } = recogerDatos();
             const pesoRestante = parseFloat(document.getElementById('pesoRestante').value);
             const objetivo = parseFloat(document.getElementById('mediaObjetivo').value);
             const res = document.getElementById('simResult');
-            if (isNaN(pesoRestante) || pesoRestante <= 0 || isNaN(objetivo)) { res.textContent = 'Introduce peso restante y media objetivo.'; return; }
+            if (isNaN(pesoRestante) || pesoRestante <= 0 || isNaN(objetivo) || objetivo < 0 || objetivo > 10) {
+                res.textContent = 'Introduce un peso restante mayor que 0 y una media objetivo entre 0 y 10.';
+                res.className = 'text-xs text-amber-400 font-mono min-h-[16px]';
+                return;
+            }
             const totalPeso = sumP + pesoRestante;
             const notaNecesaria = (objetivo * totalPeso - sumNP) / pesoRestante;
-            if (notaNecesaria > 10) res.textContent = `Necesitas ${notaNecesaria.toFixed(2)} → imposible (máx 10).`;
-            else if (notaNecesaria < 0) res.textContent = `Ya alcanzas el objetivo (necesitas ${notaNecesaria.toFixed(2)}).`;
-            else res.textContent = `Necesitas una nota de ${notaNecesaria.toFixed(2)} en el peso restante.`;
+            if (notaNecesaria > 10) {
+                res.textContent = `Necesitas ${notaNecesaria.toFixed(2)} → imposible (máx 10).`;
+                res.className = 'text-xs text-rose-400 font-mono min-h-[16px]';
+            } else if (notaNecesaria < 0) {
+                res.textContent = `Ya alcanzas el objetivo (necesitarías ${notaNecesaria.toFixed(2)}).`;
+                res.className = 'text-xs text-emerald-400 font-mono min-h-[16px]';
+            } else {
+                res.textContent = `Necesitas una nota de ${notaNecesaria.toFixed(2)} en el peso restante.`;
+                res.className = 'text-xs text-emerald-400 font-mono min-h-[16px]';
+            }
         }
+
         function cargarEjemplo() {
             document.getElementById('filas').innerHTML = '';
             contador = 0;
@@ -205,12 +314,29 @@
             agregarFila('PSP', '8.0', '5');
             agregarFila('Interfaces', '7.0', '4');
             agregarFila('Sistemas', '6.5', '4');
+            document.getElementById('pesoRestante').value = '';
+            document.getElementById('mediaObjetivo').value = '';
+            document.getElementById('simResult').textContent = '';
         }
+
         function limpiar() {
             document.getElementById('filas').innerHTML = '';
             contador = 0;
-            calcular();
+            document.getElementById('pesoRestante').value = '';
+            document.getElementById('mediaObjetivo').value = '';
+            document.getElementById('simResult').textContent = '';
+            agregarFila();
         }
+
+        ['pesoRestante', 'mediaObjetivo'].forEach(id => {
+            document.getElementById(id).addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    simular();
+                }
+            });
+        });
+
         agregarFila();
     </script>
 </body>
