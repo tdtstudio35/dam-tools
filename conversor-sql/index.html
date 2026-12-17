@@ -9,33 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #09090b !important;
-            color: #e4e4e7 !important;
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        .bg-grid-pattern {
-            background-image: radial-gradient(#27272a 1px, transparent 1px);
-            background-size: 24px 24px;
-            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 60%, transparent 100%);
-            mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 60%, transparent 100%);
-        }
-        code, pre, textarea, input.font-mono, .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        pre::-webkit-scrollbar, textarea::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        pre::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        pre::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 3px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative overflow-x-hidden">
 
@@ -43,39 +18,47 @@
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
     <div class="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 w-[550px] h-[220px] bg-cyan-500/10 blur-[120px] rounded-full z-0"></div>
 
-    <!-- TOPBAR -->
-    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl">
-        <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-            <div class="flex items-center gap-3 font-mono text-xs">
-                <a href="../" class="flex items-center gap-2 font-semibold text-white hover:text-emerald-400 transition">
-                    <span class="bg-emerald-500 text-zinc-950 font-bold px-1.5 py-0.5 rounded">TDT</span>
-                    <span>studio.dev</span>
+    <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-2xl w-full">
+        <div class="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 py-3 md:py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 font-mono text-xs sm:text-sm">
+                <a href="../" class="flex items-center gap-2.5 font-semibold text-white hover:text-emerald-400 transition group">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center font-bold text-emerald-400 text-xs shadow-sm group-hover:bg-emerald-500 group-hover:text-zinc-950 transition-all">TDT</span>
+                    <span class="font-extrabold tracking-tight">studio<span class="text-emerald-400">.dev</span></span>
                 </a>
                 <span class="text-zinc-600">/</span>
-                <span class="text-cyan-400">conversor-sql</span>
+                <span class="text-cyan-400 font-medium">conversor-sql</span>
             </div>
-
-            <a href="../" class="font-mono text-xs text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-lg transition">
-                ← Volver al Hub
+            <a href="../" class="font-mono text-xs sm:text-sm text-zinc-300 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-emerald-500/40 px-3.5 py-2 rounded-xl transition shadow-sm flex items-center gap-1.5">
+                <span>←</span><span>Volver al Hub</span>
             </a>
         </div>
     </header>
 
+    <!-- ANUNCIO SUPERIOR -->
+    <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 sm:pt-6 relative z-10">
+        <div class="w-full bg-zinc-900/50 border border-zinc-800/80 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center overflow-hidden shadow-md">
+            <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Publicidad</span>
+            <div class="w-full flex justify-center items-center overflow-hidden" style="min-height: 60px; z-index: 10;">
+                <iframe data-aa='2460366' src='//ad.a-ads.com/2460366/?size=Adaptive' class="w-full max-w-[728px] h-[65px] sm:h-[90px]" title='Publicidad' style='border:0; padding:0; overflow:hidden; display:block; margin:auto'></iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- CONTENEDOR 3 COLUMNAS CON LATERALES A-ADS -->
-    <div class="max-w-[1300px] mx-auto px-4 flex-1 w-full relative z-10 flex justify-center gap-6">
+    <div class="max-w-[1400px] mx-auto px-3.5 sm:px-4 flex-1 w-full relative z-10 flex items-start justify-center gap-7 min-w-0">
 
         <!-- LATERAL IZQUIERDO: ANUNCIO A-ADS -->
-        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-20 h-fit">
-            <div class="w-full rounded-2xl border border-zinc-800/60 bg-zinc-900/20 p-2 flex flex-col items-center justify-center text-center overflow-hidden">
-                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-600 mb-2">Publicidad</span>
-                <div style="width: 160px; margin: auto; z-index: 99998; height: auto">
+        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
+            <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
+                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-2">Publicidad</span>
+                <div style="width: 160px; margin: auto; z-index: 10; height: auto">
                     <iframe data-aa='2460358' src='//ad.a-ads.com/2460358/?size=160x600' title='Publicidad' style='border:0; padding:0; width:160px; height:600px; overflow:hidden; display:block; margin:auto'></iframe>
                 </div>
             </div>
         </aside>
 
         <!-- CONTENIDO CENTRAL -->
-        <main class="max-w-5xl flex-1 py-8">
+        <main class="max-w-5xl w-full flex-1 min-w-0 py-8 sm:py-10 fade-in">
 
             <div class="mb-6">
                 <div class="flex flex-wrap items-center gap-2 font-mono text-xs mb-2">
@@ -97,18 +80,18 @@
                         <div class="flex items-center justify-between mb-1.5">
                             <label class="font-mono text-[11px] uppercase text-zinc-400">Sentencia SQL (CREATE TABLE)</label>
                             <div class="flex items-center gap-2.5">
-                                <button onclick="cargarSql('simple')" class="font-mono text-[11px] text-cyan-400 hover:underline">Ej. Simple</button>
-                                <button onclick="cargarSql('fk')" class="font-mono text-[11px] text-emerald-400 hover:underline">Ej. Foreign Key</button>
-                                <button onclick="vaciarSql()" class="font-mono text-[11px] text-zinc-500 hover:text-rose-400">Vaciar</button>
+                                <button type="button" onclick="cargarSql('simple')" class="font-mono text-[11px] text-cyan-400 hover:underline">Ej. Simple</button>
+                                <button type="button" onclick="cargarSql('fk')" class="font-mono text-[11px] text-emerald-400 hover:underline">Ej. Foreign Key</button>
+                                <button type="button" onclick="vaciarSql()" class="font-mono text-[11px] text-zinc-500 hover:text-rose-400">Vaciar</button>
                             </div>
                         </div>
-                        <textarea id="sqlInput" rows="11" oninput="convertirSqlAJava()" placeholder="Pega aquí tu CREATE TABLE..."
+                        <textarea id="sqlInput" rows="11" oninput="convertirSqlAJava()" spellcheck="false" aria-label="Sentencia SQL CREATE TABLE" placeholder="Pega aquí tu CREATE TABLE..."
                             class="w-full bg-zinc-950 border border-zinc-800 focus:border-cyan-500 rounded-xl p-3.5 text-zinc-200 font-mono text-xs focus:outline-none leading-relaxed"></textarea>
                     </div>
 
                     <div>
-                        <label class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Paquete Java (Opcional)</label>
-                        <input type="text" id="packageName" value="com.dam.entidades" oninput="convertirSqlAJava()"
+                        <label for="packageName" class="block font-mono text-[11px] uppercase text-zinc-400 mb-1">Paquete Java (Opcional)</label>
+                        <input type="text" id="packageName" value="com.dam.entidades" oninput="convertirSqlAJava()" spellcheck="false"
                             class="w-full bg-zinc-950 border border-zinc-800 focus:border-cyan-500 rounded-lg px-3 py-2 text-white font-mono text-xs focus:outline-none">
                     </div>
 
@@ -152,33 +135,95 @@
                             <span id="badgeCols" class="font-mono text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded">0 atributos</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="descargarJava()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-700 transition">
+                            <button type="button" id="btnDescargar" onclick="descargarJava()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 rounded-lg border border-zinc-700 transition">
                                 ⬇ Descargar .java
                             </button>
-                            <button onclick="copiarResultado()" id="btnCopiar" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold px-3.5 py-1.5 rounded-lg transition">
+                            <button type="button" onclick="copiarResultado()" id="btnCopiar" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold px-3.5 py-1.5 rounded-lg transition">
                                 Copiar código
                             </button>
                         </div>
                     </div>
 
-                    <pre id="javaOutput" class="p-5 text-xs text-emerald-300 overflow-x-auto leading-relaxed max-h-[580px] select-all"></pre>
+                    <pre id="javaOutput" aria-live="polite" class="p-5 text-xs text-emerald-300 overflow-x-auto leading-relaxed max-h-[580px] select-all"></pre>
                 </div>
 
             </div>
 
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-cyan-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-cyan-400 font-bold">Documentación: Conversor SQL a Entidad Java</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Pega una sentencia <code>CREATE TABLE</code> de MySQL, MariaDB o PostgreSQL, o pulsa uno de los ejemplos.</li>
+                            <li><span class="docs-step">2</span> Ajusta el paquete Java y las opciones de entidad a la derecha/izquierda.</li>
+                            <li><span class="docs-step">3</span> La clase se regenera al instante; usa <code>Copiar código</code> o <code>Descargar .java</code>.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔁 Correspondencia de tipos SQL → Java</h3>
+                        <ul class="space-y-1">
+                            <li><code>INT / SERIAL / YEAR</code> → <code>int</code>; <code>BIGINT / BIGSERIAL</code> → <code>Long</code>.</li>
+                            <li><code>DECIMAL / NUMERIC</code> → <code>BigDecimal</code>; <code>DOUBLE / FLOAT / REAL</code> → <code>double</code>.</li>
+                            <li><code>DATE</code> → <code>LocalDate</code>; <code>DATETIME / TIMESTAMP</code> → <code>LocalDateTime</code>; <code>TIME</code> → <code>LocalTime</code>.</li>
+                            <li><code>BOOLEAN / TINYINT(1) / BIT(1)</code> → <code>boolean</code>; <code>BLOB / BINARY / BYTEA</code> → <code>byte[]</code>; el resto → <code>String</code>.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>⚙️ Opciones y anotaciones</h3>
+                        <ul class="space-y-1">
+                            <li><code>@Entity / @Column</code>: añade <code>@Entity</code>, <code>@Table</code>, <code>@Id</code>, <code>@GeneratedValue</code>, <code>@Column</code> con longitud, <code>nullable = false</code> y <code>unique</code>.</li>
+                            <li><code>camelCase</code>: convierte <code>nombre_completo</code> en <code>nombreCompleto</code> (también conserva nombres que ya son camelCase).</li>
+                            <li><code>Mapear FKs</code>: convierte columnas <code>id_cliente</code> en relaciones <code>@ManyToOne</code> + <code>@JoinColumn</code>.</li>
+                            <li><code>Serializable</code> y <code>Lombok</code>: implementan la interfaz o generan <code>@Data @NoArgsConstructor @AllArgsConstructor</code>.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Convenciones, límites y notas</h3>
+                        <ul class="space-y-1">
+                            <li>El nombre de la clase se obtiene singularizando el nombre de la tabla; es una heurística (por ejemplo <code>alumnos</code> → <code>Alumno</code>, <code>clientes</code> → <code>Cliente</code>): revísalo siempre.</li>
+                            <li>Las clases referenciadas por claves foráneas (como <code>Cliente</code> o <code>Empleado</code>) no se generan aquí; deben existir en el mismo paquete.</li>
+                            <li>No se generan claves primarias compuestas completas (<code>@IdClass</code>); si hay varias PK se anotan con <code>@Id</code> y conviene ajustarlo a mano.</li>
+                            <li>Los identificadores se sanean para ser Java válidos y los paquetes se limpian segmento a segmento. Todo ocurre en tu navegador.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
         </main>
 
         <!-- LATERAL DERECHO: ANUNCIO A-ADS -->
-        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-20 h-fit">
-            <div class="w-full rounded-2xl border border-zinc-800/60 bg-zinc-900/20 p-2 flex flex-col items-center justify-center text-center overflow-hidden">
-                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-600 mb-2">Publicidad</span>
-                <div style="width: 160px; margin: auto; z-index: 99998; height: auto">
+        <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
+            <div class="w-full rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-2 flex flex-col items-center justify-center text-center overflow-hidden shadow-lg">
+                <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-2">Publicidad</span>
+                <div style="width: 160px; margin: auto; z-index: 10; height: auto">
                     <iframe data-aa='2460358' src='//ad.a-ads.com/2460358/?size=160x600' title='Publicidad' style='border:0; padding:0; width:160px; height:600px; overflow:hidden; display:block; margin:auto'></iframe>
                 </div>
             </div>
         </aside>
 
     </div>
+
+    <!-- ANUNCIO INFERIOR -->
+    <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-4 pb-4 relative z-10">
+        <div class="w-full bg-zinc-900/40 border border-zinc-800/70 rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-center overflow-hidden shadow-md">
+            <span class="font-mono text-[9px] uppercase tracking-widest text-zinc-500 mb-1">Publicidad</span>
+            <div class="w-full flex justify-center items-center overflow-hidden" style="min-height: 60px; z-index: 10;">
+                <iframe data-aa='2460366' src='//ad.a-ads.com/2460366/?size=Adaptive' class="w-full max-w-[728px] h-[65px] sm:h-[90px]" title='Publicidad' style='border:0; padding:0; overflow:hidden; display:block; margin:auto'></iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-zinc-900/90 bg-zinc-950/60 py-6 sm:py-7 text-xs font-mono text-zinc-500 relative z-10 mt-6 sm:mt-8">
+        <div class="w-full px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
+            <p>TDT Studio © 2026 — Utilidades creadas para DAM y DAW.</p>
+            <a href="../" class="text-zinc-400 hover:text-emerald-400 transition">← Volver al inicio del workspace</a>
+        </div>
+    </footer>
 
     <script>
         const SQL_SIMPLE = `CREATE TABLE alumnos (
@@ -204,30 +249,81 @@
     FOREIGN KEY (id_empleado) REFERENCES empleados(id_empleado)
 );`;
 
+        const PALABRAS_RESERVADAS_JAVA = new Set([
+            'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char',
+            'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum',
+            'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements',
+            'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new',
+            'package', 'private', 'protected', 'public', 'return', 'short', 'static',
+            'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws',
+            'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null'
+        ]);
+
+        function quitarAcentos(texto) {
+            return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
         function snakeToCamel(str) {
-            return str.toLowerCase().replace(/_([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+            const clean = String(str || '').trim();
+            if (!clean) return '';
+            if (clean.includes('_')) {
+                return clean.toLowerCase().replace(/_+([a-z0-9])/g, (_, letter) => letter.toUpperCase());
+            }
+            if (clean === clean.toUpperCase()) return clean.toLowerCase();
+            return clean.charAt(0).toLowerCase() + clean.slice(1);
         }
 
         function snakeToPascal(str) {
             const camel = snakeToCamel(str);
-            return camel.charAt(0).toUpperCase() + camel.slice(1);
+            return camel ? camel.charAt(0).toUpperCase() + camel.slice(1) : '';
+        }
+
+        function sanearClase(nombre) {
+            let s = quitarAcentos(nombre).replace(/[^A-Za-z0-9_$]/g, '');
+            if (!s) return '';
+            s = s.charAt(0).toUpperCase() + s.slice(1);
+            if (/^[0-9]/.test(s)) s = 'Tabla' + s;
+            if (PALABRAS_RESERVADAS_JAVA.has(s)) s = s + 'Entidad';
+            return s;
+        }
+
+        function sanearCampo(nombre, useCamel) {
+            const base = useCamel ? snakeToCamel(nombre) : String(nombre || '').trim();
+            let s = quitarAcentos(base).replace(/[^A-Za-z0-9_$]/g, '');
+            if (!s) s = 'campo';
+            if (/^[0-9]/.test(s)) s = '_' + s;
+            if (PALABRAS_RESERVADAS_JAVA.has(s)) s = s + '_';
+            return s;
+        }
+
+        function sanearPaquete(texto) {
+            return String(texto || '').split('.').map(segmento => {
+                let seg = quitarAcentos(segmento).replace(/[^A-Za-z0-9_]/g, '');
+                if (!seg) return '';
+                if (/^[0-9]/.test(seg)) seg = '_' + seg;
+                if (PALABRAS_RESERVADAS_JAVA.has(seg)) seg += '_';
+                return seg;
+            }).filter(Boolean).join('.');
         }
 
         function singularizarNombreClase(tabla) {
-            let clean = tabla.replace(/[`"']/g, '').trim();
+            let clean = String(tabla || '').replace(/[`"']/g, '').trim();
             if (clean.includes('.')) clean = clean.split('.').pop();
-            let pascal = snakeToPascal(clean);
-            if (pascal.endsWith('es') && pascal.length > 4 && !pascal.endsWith('tes')) {
+            let pascal = sanearClase(snakeToPascal(clean));
+            if (!pascal) return 'Entidad';
+            if (/(?:is|us)$/i.test(pascal)) return pascal;
+            if (/ces$/i.test(pascal)) return pascal.slice(0, -3) + 'z';
+            if (/es$/i.test(pascal) && pascal.length > 4) {
+                if (/(?:tes|dres|ches|bles|ples|gles)$/i.test(pascal)) return pascal.slice(0, -1);
                 return pascal.slice(0, -2);
-            } else if (pascal.endsWith('s') && pascal.length > 3) {
-                return pascal.slice(0, -1);
             }
+            if (/s$/i.test(pascal) && pascal.length > 3) return pascal.slice(0, -1);
             return pascal;
         }
 
         function mapearTipoSqlAJava(sqlType) {
-            const t = sqlType.toUpperCase();
-            if (t.includes('TINYINT(1)') || t.includes('BOOLEAN') || t.includes('BOOL') || t === 'BIT(1)') {
+            const t = String(sqlType || '').toUpperCase();
+            if (/TINYINT\s*\(\s*1\s*\)|BOOLEAN|BOOL|^BIT\s*\(\s*1\s*\)/.test(t)) {
                 return { type: 'boolean', import: null };
             }
             if (t.includes('BIGINT') || t.includes('BIGSERIAL')) {
@@ -236,7 +332,7 @@
             if (t.includes('INT') || t.includes('SERIAL') || t.includes('YEAR')) {
                 return { type: 'int', import: null };
             }
-            if (t.includes('DECIMAL') || t.includes('NUMERIC')) {
+            if (t.includes('DECIMAL') || t.includes('NUMERIC') || t.includes('MONEY')) {
                 return { type: 'BigDecimal', import: 'import java.math.BigDecimal;' };
             }
             if (t.includes('DOUBLE') || t.includes('FLOAT') || t.includes('REAL')) {
@@ -251,30 +347,86 @@
             if (t.includes('TIME')) {
                 return { type: 'LocalTime', import: 'import java.time.LocalTime;' };
             }
-            if (t.includes('BLOB') || t.includes('BINARY')) {
+            if (t.includes('BLOB') || t.includes('BINARY') || t.includes('BYTEA')) {
                 return { type: 'byte[]', import: null };
             }
             return { type: 'String', import: null };
         }
 
+        function dividirDefiniciones(sql) {
+            const partes = [];
+            let actual = '';
+            let depth = 0;
+            let quote = null;
+
+            for (let i = 0; i < sql.length; i++) {
+                const c = sql[i];
+                if (quote) {
+                    actual += c;
+                    if (c === '\\') {
+                        if (i + 1 < sql.length) actual += sql[++i];
+                        continue;
+                    }
+                    if (c === quote) {
+                        if (sql[i + 1] === quote) {
+                            actual += sql[++i];
+                        } else {
+                            quote = null;
+                        }
+                    }
+                    continue;
+                }
+                if (c === '-' && sql[i + 1] === '-') {
+                    while (i < sql.length && sql[i] !== '\n') i++;
+                    continue;
+                }
+                if (c === '/' && sql[i + 1] === '*') {
+                    const fin = sql.indexOf('*/', i + 2);
+                    i = fin === -1 ? sql.length : fin + 1;
+                    continue;
+                }
+                if (c === "'" || c === '"' || c === '`') {
+                    quote = c;
+                    actual += c;
+                    continue;
+                }
+                if (c === '(') depth++;
+                if (c === ')') depth = Math.max(0, depth - 1);
+                if (c === ',' && depth === 0) {
+                    if (actual.trim()) partes.push(actual.trim());
+                    actual = '';
+                } else {
+                    actual += c;
+                }
+            }
+            if (actual.trim()) partes.push(actual.trim());
+            return partes;
+        }
+
         function convertirSqlAJava() {
             const rawSql = document.getElementById('sqlInput').value.trim();
-            const packageName = document.getElementById('packageName').value.trim();
+            const packageName = sanearPaquete(document.getElementById('packageName').value);
             const useJpa = document.getElementById('optJpa').checked;
             const useCamel = document.getElementById('optCamelCase').checked;
             const useFk = document.getElementById('optFk').checked;
             const useSerializable = document.getElementById('optSerializable').checked;
             const useLombok = document.getElementById('optLombok').checked;
 
+            const output = document.getElementById('javaOutput');
+            const badge = document.getElementById('badgeCols');
+
             if (!rawSql) {
-                document.getElementById('javaOutput').textContent = '// Pega una sentencia CREATE TABLE a la izquierda para generar el código Java...';
-                document.getElementById('badgeCols').textContent = '0 atributos';
+                output.textContent = '// Pega una sentencia CREATE TABLE a la izquierda para generar el código Java...';
+                badge.textContent = '0 atributos';
                 return;
             }
 
             const tableMatch = rawSql.match(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([`"'a-zA-Z0-9_.]+)/i);
             const rawTableName = tableMatch ? tableMatch[1].replace(/[`"']/g, '') : 'mi_tabla';
-            const className = singularizarNombreClase(rawTableName);
+            const tableParts = rawTableName.split('.').filter(Boolean);
+            const tableSimple = tableParts[tableParts.length - 1] || 'mi_tabla';
+            const schemaName = tableParts.length > 1 ? tableParts[tableParts.length - 2] : '';
+            const className = singularizarNombreClase(tableSimple);
             document.getElementById('fileNameLabel').textContent = `${className}.java`;
 
             const firstParen = rawSql.indexOf('(');
@@ -283,17 +435,16 @@
                 ? rawSql.substring(firstParen + 1, lastParen)
                 : rawSql;
 
-            const lines = bodySql.split(/\r?\n/).map(l => l.trim().replace(/,$/, '')).filter(l => l.length > 0 && !l.startsWith('--'));
-
+            const definitions = dividirDefiniciones(bodySql).map(d => d.replace(/\s+/g, ' ').trim()).filter(Boolean);
             const primaryKeys = new Set();
             const foreignKeys = {};
 
-            lines.forEach(line => {
-                const pkMatch = line.match(/^PRIMARY\s+KEY\s*\(([^)]+)\)/i);
+            definitions.forEach(line => {
+                const pkMatch = line.match(/PRIMARY\s+KEY\s*\(([^)]+)\)/i);
                 if (pkMatch) {
                     pkMatch[1].split(',').forEach(k => primaryKeys.add(k.replace(/[`"'\s]/g, '').toLowerCase()));
                 }
-                const fkMatch = line.match(/FOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+([`"'a-zA-Z0-9_]+)/i);
+                const fkMatch = line.match(/FOREIGN\s+KEY\s*\(([^)]+)\)\s*REFERENCES\s+([`"'\w.]+)/i);
                 if (fkMatch) {
                     const fkCol = fkMatch[1].replace(/[`"'\s]/g, '').toLowerCase();
                     const refTable = fkMatch[2].replace(/[`"'\s]/g, '');
@@ -302,6 +453,18 @@
             });
 
             const fields = [];
+            const usedNames = new Set();
+            const campoUnico = (base) => {
+                let nombre = base;
+                let n = 2;
+                while (usedNames.has(nombre)) {
+                    nombre = base + n;
+                    n++;
+                }
+                usedNames.add(nombre);
+                return nombre;
+            };
+
             const imports = new Set();
             if (useSerializable) imports.add('import java.io.Serializable;');
             if (useJpa) imports.add('import jakarta.persistence.*;');
@@ -311,15 +474,17 @@
                 imports.add('import lombok.AllArgsConstructor;');
             }
 
-            lines.forEach(line => {
-                if (/^(PRIMARY|FOREIGN|UNIQUE|KEY|INDEX|CONSTRAINT|CHECK)\b/i.test(line)) return;
+            definitions.forEach(line => {
+                if (/^(?:PRIMARY|FOREIGN|UNIQUE|KEY|INDEX|CONSTRAINT|CHECK|FULLTEXT|SPATIAL)\b/i.test(line)) return;
 
-                const match = line.match(/^[`"']?([a-zA-Z0-9_]+)[`"']?\s+([a-zA-Z0-9]+(?:\s*\([^)]+\))?)(.*)$/i);
+                const match = line.match(/^[`"']?([A-Za-z0-9_$]+)[`"']?\s+([A-Za-z][A-Za-z0-9_]*)(?:\s*\(([^)]*)\))?(.*)$/i);
                 if (!match) return;
 
                 const colName = match[1];
-                const colTypeRaw = match[2];
-                const restLine = match[3] || '';
+                const colTypeBase = match[2];
+                const colArgs = match[3];
+                const colTypeRaw = colArgs !== undefined ? `${colTypeBase}(${colArgs})` : colTypeBase;
+                const restLine = match[4] || '';
                 const colLower = colName.toLowerCase();
 
                 const isPk = /PRIMARY\s+KEY/i.test(restLine) || primaryKeys.has(colLower);
@@ -327,15 +492,21 @@
                 const isNotNull = /NOT\s+NULL/i.test(restLine);
                 const isUnique = /UNIQUE/i.test(restLine);
 
-                const lenMatch = colTypeRaw.match(/VARCHAR\s*\(\s*(\d+)\s*\)/i);
+                const lenMatch = colTypeRaw.match(/(?:N?VAR)?CHAR\s*\(\s*(\d+)\s*\)/i);
                 const lengthVal = lenMatch ? parseInt(lenMatch[1], 10) : null;
 
                 if (useFk && foreignKeys[colLower]) {
                     const refTable = foreignKeys[colLower];
                     const refClass = singularizarNombreClase(refTable);
-                    let propName = colLower.replace(/^id_/, '').replace(/_id$/, '');
-                    propName = useCamel ? snakeToCamel(propName) : propName;
-                    if (!propName || propName === colLower) propName = refClass.charAt(0).toLowerCase() + refClass.slice(1);
+                    let propBase = colLower.replace(/^id_/, '').replace(/_id$/, '');
+                    if (propBase === colLower) propBase = '';
+                    let propName;
+                    if (propBase) {
+                        propName = sanearCampo(propBase, useCamel);
+                    } else {
+                        propName = refClass.charAt(0).toLowerCase() + refClass.slice(1);
+                    }
+                    propName = campoUnico(propName);
 
                     fields.push({
                         colName,
@@ -354,7 +525,7 @@
 
                     fields.push({
                         colName,
-                        fieldName: useCamel ? snakeToCamel(colName) : colName,
+                        fieldName: campoUnico(sanearCampo(colName, useCamel)),
                         javaType: mapped.type,
                         isPk,
                         isAuto,
@@ -366,14 +537,23 @@
                 }
             });
 
-            document.getElementById('badgeCols').textContent = `${fields.length} atributos`;
+            badge.textContent = `${fields.length} atributos`;
+
+            if (fields.length === 0) {
+                output.textContent = '// No se han detectado columnas en el CREATE TABLE. Revisa que la sentencia tenga el formato CREATE TABLE nombre (columna tipo, ...).';
+                return;
+            }
 
             let code = '';
             if (packageName) code += `package ${packageName};\n\n`;
             if (imports.size > 0) code += Array.from(imports).sort().join('\n') + '\n\n';
 
             if (useJpa) {
-                code += `@Entity\n@Table(name = "${rawTableName}")\n`;
+                if (schemaName) {
+                    code += `@Entity\n@Table(name = "${tableSimple}", schema = "${schemaName}")\n`;
+                } else {
+                    code += `@Entity\n@Table(name = "${tableSimple}")\n`;
+                }
             }
             if (useLombok) {
                 code += `@Data\n@NoArgsConstructor\n@AllArgsConstructor\n`;
@@ -395,10 +575,10 @@
                         code += `    @ManyToOne(fetch = FetchType.LAZY)\n`;
                         code += `    @JoinColumn(name = "${f.colName}"${nullableAttr})\n`;
                     } else {
-                        let colAttrs = [`name = "${f.colName}"`];
+                        const colAttrs = [`name = "${f.colName}"`];
                         if (f.lengthVal) colAttrs.push(`length = ${f.lengthVal}`);
-                        if (f.isNotNull && !f.isPk) colAttrs.push(`nullable = false`);
-                        if (f.isUnique) colAttrs.push(`unique = true`);
+                        if (f.isNotNull && !f.isPk) colAttrs.push('nullable = false');
+                        if (f.isUnique) colAttrs.push('unique = true');
                         code += `    @Column(${colAttrs.join(', ')})\n`;
                     }
                 }
@@ -430,7 +610,7 @@
             }
 
             code += `}`;
-            document.getElementById('javaOutput').textContent = code;
+            output.textContent = code;
         }
 
         function cargarSql(tipo) {
@@ -440,25 +620,29 @@
 
         function vaciarSql() {
             document.getElementById('sqlInput').value = '';
+            document.getElementById('fileNameLabel').textContent = 'Entidad.java';
             convertirSqlAJava();
         }
 
-        function copiarResultado() {
+        async function copiarResultado() {
             const code = document.getElementById('javaOutput').textContent;
-            navigator.clipboard.writeText(code);
             const btn = document.getElementById('btnCopiar');
-            btn.textContent = '¡Copiado! ✓';
-            setTimeout(() => { btn.textContent = 'Copiar código'; }, 1800);
+            if (!document.getElementById('sqlInput').value.trim() || code.trim().startsWith('//')) {
+                avisarBoton(btn, 'Genera código primero');
+                return;
+            }
+            await copiarConFeedback(code, btn, '¡Copiado! ✓');
         }
 
         function descargarJava() {
             const code = document.getElementById('javaOutput').textContent;
+            const btn = document.getElementById('btnDescargar');
+            if (!document.getElementById('sqlInput').value.trim() || code.trim().startsWith('//')) {
+                avisarBoton(btn, 'Genera código primero');
+                return;
+            }
             const fileName = document.getElementById('fileNameLabel').textContent;
-            const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = fileName;
-            link.click();
+            descargarTexto(fileName, code, 'text/plain;charset=utf-8');
         }
 
         cargarSql('fk');

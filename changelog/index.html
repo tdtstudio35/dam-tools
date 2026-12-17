@@ -9,13 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -43,9 +38,24 @@
         </div>
 
         <div class="space-y-6">
+            <section class="bg-zinc-900/90 border border-emerald-500/40 rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="font-mono text-xs bg-emerald-500 text-zinc-950 font-extrabold px-2.5 py-0.5 rounded-md">v1.12.0</span>
+                    <span class="font-mono text-[11px] text-zinc-500">Rediseño visual, documentación y revisión de herramientas</span>
+                </div>
+                <ul class="list-disc list-inside text-sm text-zinc-300 space-y-1.5">
+                    <li>Tema oscuro unificado en todo el sitio mediante <code class="text-emerald-300">assets/theme.css</code> y utilidades compartidas en <code class="text-emerald-300">assets/common.js</code> (copiar con feedback, avisos en botones y descarga de archivos).</li>
+                    <li>Hub rediseñado: barra de búsqueda y categorías con flechas externas y scroll arrastrable, atajos <kbd class="bg-zinc-800 border border-zinc-700 px-1 rounded text-[10px]">/</kbd> y <kbd class="bg-zinc-800 border border-zinc-700 px-1 rounded text-[10px]">Esc</kbd>, sección de documentación y corrección de textos y emojis corruptos.</li>
+                    <li>Corregidos glifos dañados, etiquetas de tarjetas y colisiones de CTA/commit en las tarjetas del hub.</li>
+                    <li>Documentación propia en cada herramienta con guía de uso, opciones, atajos y limitaciones.</li>
+                    <li>Revisadas y corregidas las 12 herramientas: validación de entradas, saneado de identificadores, generación de tipos anidados, formato SQL, regex, subnetting, pomodoro, notas, .gitignore, README, Java, CRUD, JSON y conversor SQL.</li>
+                    <li>Diseño unificado de cabecera, publicidad y footer en las herramientas más antiguas.</li>
+                </ul>
+            </section>
+
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-6">
                 <div class="flex items-center gap-2 mb-3">
-                    <span class="font-mono text-xs bg-emerald-500 text-zinc-950 font-extrabold px-2.5 py-0.5 rounded-md">v1.11.3</span>
+                    <span class="font-mono text-xs bg-zinc-800 text-white font-extrabold px-2.5 py-0.5 rounded-md">v1.11.3</span>
                     <span class="font-mono text-[11px] text-zinc-500">Tarjeta recursos</span>
                 </div>
                 <ul class="list-disc list-inside text-sm text-zinc-300 space-y-1.5">
@@ -97,7 +107,7 @@
 
             <section class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-6">
                 <div class="flex items-center gap-2 mb-3">
-                    <span class="font-mono text-xs bg-emerald-500 text-zinc-950 font-extrabold px-2.5 py-0.5 rounded-md">v1.10.2</span>
+                    <span class="font-mono text-xs bg-zinc-800 text-white font-extrabold px-2.5 py-0.5 rounded-md">v1.10.2</span>
                     <span class="font-mono text-[11px] text-zinc-500">Header móvil</span>
                 </div>
                 <ul class="list-disc list-inside text-sm text-zinc-300 space-y-1.5">

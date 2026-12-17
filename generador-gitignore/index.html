@@ -9,14 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { background-color: #09090b !important; color: #e4e4e7 !important; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; width: 100%; }
-        .bg-grid-pattern { background-image: linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px); background-size: 32px 32px; -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%); }
-        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .card-glow { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
     <div class="pointer-events-none fixed inset-0 bg-grid-pattern z-0"></div>
@@ -66,24 +60,69 @@
 
             <div class="card-glow bg-zinc-900/90 border border-zinc-800 rounded-2xl p-5 sm:p-7 space-y-5">
                 <div class="grid sm:grid-cols-2 gap-2 font-mono text-xs">
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="java" class="accent-emerald-500"> Java</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="maven" class="accent-emerald-500"> Maven</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="gradle" class="accent-emerald-500"> Gradle</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="node" class="accent-emerald-500"> Node.js</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="python" class="accent-emerald-500"> Python</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="vscode" class="accent-emerald-500"> VS Code</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="intellij" class="accent-emerald-500"> IntelliJ IDEA</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="eclipse" class="accent-emerald-500"> Eclipse</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="macos" class="accent-emerald-500"> macOS</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="windows" class="accent-emerald-500"> Windows</label>
-                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" value="linux" class="accent-emerald-500"> Linux</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="java" class="accent-emerald-500"> Java</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="maven" class="accent-emerald-500"> Maven</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="gradle" class="accent-emerald-500"> Gradle</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="node" class="accent-emerald-500"> Node.js</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="python" class="accent-emerald-500"> Python</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="vscode" class="accent-emerald-500"> VS Code</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="intellij" class="accent-emerald-500"> IntelliJ IDEA</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="eclipse" class="accent-emerald-500"> Eclipse</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="macos" class="accent-emerald-500"> macOS</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="windows" class="accent-emerald-500"> Windows</label>
+                    <label class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-2"><input type="checkbox" onchange="generar()" value="linux" class="accent-emerald-500"> Linux</label>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button onclick="generar()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Generar .gitignore</button>
-                    <button onclick="copiar()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar</button>
+                    <button type="button" onclick="generar()" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2.5 rounded-xl transition">Generar .gitignore</button>
+                    <button type="button" onclick="copiar()" id="btnCopiar" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Copiar</button>
+                    <button type="button" onclick="marcarTodo(true)" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Marcar todo</button>
+                    <button type="button" onclick="marcarTodo(false)" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-4 py-2.5 rounded-xl border border-zinc-700 transition">Limpiar selección</button>
                 </div>
-                <pre id="output" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-200 overflow-x-auto leading-relaxed min-h-[200px]"></pre>
+                <pre id="output" aria-live="polite" class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 text-xs text-zinc-200 overflow-x-auto leading-relaxed min-h-[200px]"></pre>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Generador de .gitignore</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Marca las tecnologías, IDEs y sistemas operativos que use tu proyecto.</li>
+                            <li><span class="docs-step">2</span> El <code>.gitignore</code> se genera automáticamente; también puedes pulsar <code>Generar .gitignore</code>.</li>
+                            <li><span class="docs-step">3</span> Pulsa <code>Copiar</code> y pega el contenido en un archivo llamado <code>.gitignore</code> en la raíz del repositorio.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>📦 Opciones disponibles</h3>
+                        <ul class="space-y-1">
+                            <li><strong class="text-zinc-300">Lenguajes:</strong> Java, Node.js, Python.</li>
+                            <li><strong class="text-zinc-300">Build:</strong> Maven, Gradle.</li>
+                            <li><strong class="text-zinc-300">IDEs:</strong> VS Code, IntelliJ IDEA, Eclipse.</li>
+                            <li><strong class="text-zinc-300">Sistemas:</strong> macOS, Windows, Linux.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🧹 ¿Qué incluye cada bloque?</h3>
+                        <ul class="space-y-1">
+                            <li>Compilados y artefactos como <code>*.class</code>, <code>target/</code>, <code>build/</code> o <code>node_modules/</code>.</li>
+                            <li>Cachés y entornos virtuales de Python (<code>__pycache__/</code>, <code>.venv/</code>).</li>
+                            <li>Metadatos de IDE y archivos del sistema (<code>.idea/</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>).</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Consejos y notas</h3>
+                        <ul class="space-y-1">
+                            <li>Marca solo lo que realmente uses para evitar reglas innecesarias; añade después patrones propios como <code>.env</code> o <code>uploads/</code>.</li>
+                            <li>Las secciones se separan con una línea en blanco y cada una lleva un comentario <code>#</code> con su nombre.</li>
+                            <li>El resultado es editable y se genera en tu navegador; no se envía nada a ningún servidor.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
         </main>
 
         <aside class="hidden xl:flex flex-col items-center shrink-0 w-[160px] sticky top-36 self-start h-fit mt-8">
@@ -126,16 +165,38 @@
             windows: `# Windows\nThumbs.db\nDesktop.ini\n`,
             linux: `# Linux\n*~\n`
         };
+
         function generar() {
             const checks = document.querySelectorAll('input[type="checkbox"]:checked');
             let out = '';
-            checks.forEach(c => { if (TEMPLATES[c.value]) out += TEMPLATES[c.value] + '\n'; });
+            checks.forEach(c => {
+                if (TEMPLATES[c.value]) out += TEMPLATES[c.value] + '\n';
+            });
             if (!out) out = '# Selecciona al menos una opción\n';
             document.getElementById('output').textContent = out.trim() + '\n';
         }
-        function copiar() {
-            navigator.clipboard.writeText(document.getElementById('output').textContent);
+
+        function marcarTodo(estado) {
+            document.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = estado; });
+            generar();
         }
+
+        async function copiar() {
+            const checks = document.querySelectorAll('input[type="checkbox"]:checked');
+            const btn = document.getElementById('btnCopiar');
+            if (!checks.length) {
+                if (!btn.dataset.textoOriginal) btn.dataset.textoOriginal = btn.textContent;
+                if (btn._tdtTimer) clearTimeout(btn._tdtTimer);
+                btn.textContent = 'Marca alguna opción';
+                btn._tdtTimer = setTimeout(() => {
+                    btn.textContent = btn.dataset.textoOriginal;
+                    btn._tdtTimer = null;
+                }, 1800);
+                return;
+            }
+            await copiarConFeedback(document.getElementById('output').textContent, btn, '¡Copiado! ✓');
+        }
+
         generar();
     </script>
 </body>

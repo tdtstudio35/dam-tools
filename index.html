@@ -9,88 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #09090b !important;
-            color: #e4e4e7 !important;
-            font-family: 'Inter', system-ui, sans-serif;
-            overflow-x: clip;
-            width: 100%;
-            min-width: 320px;
-        }
-        /* Patrón de cuadrícula técnica sutil */
-        .bg-grid-pattern {
-            background-image: 
-                linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
-            mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
-        }
-        code, pre, .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .fade-in {
-            animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        /* Scrollbar horizontal: oculta por defecto, visible al interactuar */
-        .custom-h-scroll {
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            justify-content: safe center;
-        }
-        .custom-h-scroll:hover,
-        .custom-h-scroll:active,
-        .custom-h-scroll:focus-within {
-            scrollbar-width: thin;
-            scrollbar-color: #27272a transparent;
-        }
-        .custom-h-scroll::-webkit-scrollbar {
-            height: 4px;
-        }
-        .custom-h-scroll::-webkit-scrollbar-track {
-            background: transparent;
-            border-radius: 9999px;
-        }
-        .custom-h-scroll::-webkit-scrollbar-thumb {
-            background: transparent;
-            border-radius: 9999px;
-        }
-        .custom-h-scroll:hover::-webkit-scrollbar-thumb,
-        .custom-h-scroll:active::-webkit-scrollbar-thumb,
-        .custom-h-scroll:focus-within::-webkit-scrollbar-thumb {
-            background: #27272a;
-        }
-        .custom-h-scroll::-webkit-scrollbar-thumb:hover {
-            background: #10b981;
-        }
-        /* Scrollbar para bloques de código */
-        pre::-webkit-scrollbar {
-            height: 6px;
-        }
-        pre::-webkit-scrollbar-track {
-            background: #09090b;
-            border-radius: 4px;
-        }
-        pre::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 4px;
-        }
-        pre::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-        /* Efecto brillo en tarjetas */
-        .card-glow {
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-        }
-        .card-glow:hover {
-            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 25px 50px -12px rgba(16, 185, 129, 0.08);
-        }
-    </style>
+    <link rel="stylesheet" href="./assets/theme.css">
+    <script src="./assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
 
@@ -116,7 +36,7 @@
                                 studio<span class="text-emerald-400">.dev</span>
                             </span>
                             <span class="text-[10px] sm:text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-1.5 sm:px-2 py-0.5 rounded-md shrink-0">
-                                v1.11.3
+                                v1.12.0
                             </span>
                         </div>
                         <span class="font-mono text-[10px] sm:text-xs md:text-sm text-zinc-400 block mt-0.5 md:mt-1 truncate">
@@ -134,13 +54,13 @@
 
             <!-- CONMUTADOR CENTRAL (CON CONTADORES EN BLANCO SIEMPRE VISIBLES) -->
             <div class="w-full md:w-auto justify-self-center bg-zinc-900/95 p-1 md:p-1.5 rounded-xl md:rounded-2xl border border-zinc-800 grid grid-cols-2 md:flex items-center gap-1 md:gap-1.5 shadow-inner">
-                <button id="tabHerramientas" onclick="cambiarModo('herramientas')" 
+                <button id="tabHerramientas" type="button" role="tab" aria-selected="true" onclick="cambiarModo('herramientas')" 
                     class="w-full md:w-auto px-2.5 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2.5 bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/10">
                     <span class="text-sm sm:text-base">🛠️</span>
                     <span class="truncate">Herramientas</span>
-                    <span class="text-[10px] sm:text-xs bg-zinc-800 text-white font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">12</span>
+                    <span id="contadorHerramientasTab" class="text-[10px] sm:text-xs bg-zinc-800 text-white font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full shrink-0">12</span>
                 </button>
-                <button id="tabDiccionario" onclick="cambiarModo('diccionario')" 
+                <button id="tabDiccionario" type="button" role="tab" aria-selected="false" onclick="cambiarModo('diccionario')" 
                     class="w-full md:w-auto px-2.5 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2.5 text-zinc-400 hover:text-white hover:bg-zinc-800/60">
                     <span class="text-sm sm:text-base">📚</span>
                     <span class="truncate">Diccionario</span>
@@ -159,72 +79,68 @@
         </div>
     </header>
 
-    <!-- NIVEL 2: SUB-BARRA DE ASIGNATURAS + BUSCADOR -->
-    <div class="border-t border-zinc-800/70 bg-zinc-950/95 w-full md:sticky md:top-16 z-40">
-        <div class="w-full px-3.5 sm:px-6 md:px-8 lg:px-12 py-2 md:py-3 space-y-2.5">
-                
-                <!-- Buscador completo -->
-                <div class="relative w-full">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                    </svg>
-                    <input type="text" id="inputBuscador" oninput="aplicarFiltros()" placeholder="Buscar herramienta o snippet... (/)"
-                        class="w-full bg-zinc-900/95 border border-zinc-800 focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/15 rounded-xl pl-9 sm:pl-10 pr-8 sm:pr-10 py-1.5 md:py-2 text-xs sm:text-sm font-mono text-white placeholder-zinc-500 focus:outline-none transition-all">
-                    <kbd id="kbdSlash" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono bg-zinc-800 text-zinc-400 border border-zinc-700 px-2 py-0.5 rounded-md hidden sm:inline">/</kbd>
-                </div>
+    <!-- NIVEL 2: BUSCADOR + BARRA DE ASIGNATURAS (sticky en escritorio) -->
+    <div class="border-t border-zinc-800/70 bg-zinc-950/95 w-full md:sticky md:top-[81px] z-40">
+        <div class="w-full max-w-[1180px] mx-auto px-3.5 sm:px-6 md:px-8 py-2.5 md:py-3 space-y-2.5">
 
-                <div class="flex items-center justify-center gap-2">
-                <button onclick="scrollCategorias(-1)" class="shrink-0 h-9 px-2 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-emerald-400 transition flex items-center justify-center self-center" aria-label="Anterior">◀</button>
+            <!-- Buscador -->
+            <div class="relative w-full">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="inputBuscador" oninput="aplicarFiltros()" placeholder="Buscar herramienta o snippet... (/)" autocomplete="off" spellcheck="false"
+                    class="w-full bg-zinc-900/95 border border-zinc-800 focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/15 rounded-xl pl-9 sm:pl-10 pr-9 sm:pr-10 py-1.5 md:py-2 text-xs sm:text-sm font-mono text-white placeholder-zinc-500 focus:outline-none transition-all"
+                    aria-label="Buscar herramienta o snippet">
+                <kbd id="kbdSlash" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono bg-zinc-800 text-zinc-400 border border-zinc-700 px-2 py-0.5 rounded-md hidden sm:inline pointer-events-none">/</kbd>
+            </div>
 
-                <!-- Scroll Horizontal táctil en móvil y arrastrable en PC -->
-                <div id="barraAsignaturas" class="custom-h-scroll flex items-center gap-1.5 sm:gap-2 overflow-x-auto flex-1 max-w-5xl pb-1 font-mono text-xs sm:text-sm select-none cursor-grab active:cursor-grabbing">
-                    
-                    <button onclick="filtrarPorAsignatura('todas', this)" class="asig-btn shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-semibold transition-all flex items-center gap-1.5 md:gap-2 shadow-sm">
-                        <span class="text-sm md:text-base">⚡</span>
+            <!-- Categorías: flechas fuera del carril scrollable para que no se recorten -->
+            <div class="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0">
+                <button id="btnCatPrev" type="button" onclick="scrollCategorias(-1)" class="shrink-0 h-9 w-9 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed border border-zinc-800 text-zinc-300 hover:text-emerald-400 transition flex items-center justify-center" aria-label="Desplazar categorías a la izquierda" title="Categorías anteriores">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div id="barraAsignaturas" class="custom-h-scroll flex items-center gap-1.5 sm:gap-2 overflow-x-auto flex-1 min-w-0 max-w-5xl px-0.5 py-1 font-mono text-xs sm:text-sm select-none cursor-grab active:cursor-grabbing" role="tablist" aria-label="Filtrar por asignatura">
+                    <button type="button" role="tab" aria-selected="true" onclick="filtrarPorAsignatura('todas', this)" class="asig-btn shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-semibold transition-all flex items-center gap-1.5 md:gap-2 shadow-sm">
+                        <span class="text-sm md:text-base" aria-hidden="true">⚡</span>
                         <span>Todo</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('prog', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">☕</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('prog', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">☕</span>
                         <span>PROG</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('ad-bbdd', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">🗄️</span>
-                        <span>AD & BBDD</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('ad-bbdd', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">🗄️</span>
+                        <span>AD &amp; BBDD</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('psp', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">⚙️</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('psp', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">⚙️</span>
                         <span>PSP</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('di-web', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">🎨</span>
-                        <span>DI & Web</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('di-web', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">🎨</span>
+                        <span>DI &amp; Web</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('sistemas', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">🐳</span>
-                        <span>Sistemas & SGE</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('sistemas', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">🐳</span>
+                        <span>Sistemas &amp; SGE</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('general', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">📊</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('general', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">📊</span>
                         <span>General</span>
                     </button>
-
-                    <button onclick="filtrarPorAsignatura('git', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
-                        <span class="text-sm md:text-base">🐙</span>
-                        <span>Git & Proyectos</span>
+                    <button type="button" role="tab" aria-selected="false" onclick="filtrarPorAsignatura('git', this)" class="asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2">
+                        <span class="text-sm md:text-base" aria-hidden="true">🐙</span>
+                        <span>Git &amp; Proyectos</span>
                     </button>
-
-                <button onclick="scrollCategorias(1)" class="shrink-0 h-9 px-2 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 hover:text-emerald-400 transition flex items-center justify-center self-center" aria-label="Siguiente">▶</button>
-
                 </div>
 
+                <button id="btnCatNext" type="button" onclick="scrollCategorias(1)" class="shrink-0 h-9 w-9 rounded-lg bg-zinc-900/80 hover:bg-zinc-800 disabled:opacity-35 disabled:cursor-not-allowed border border-zinc-800 text-zinc-300 hover:text-emerald-400 transition flex items-center justify-center" aria-label="Desplazar categorías a la derecha" title="Categorías siguientes">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
             </div>
         </div>
+    </div>
 
     <!-- BLOQUE DE ANUNCIO ADAPTABLE SUPERIOR (RESPONSIVE EN MÓVIL Y ESCRITORIO) -->
     <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-4 pt-3 sm:pt-5 relative z-10">
@@ -265,17 +181,17 @@
                                 <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                             </span>
                             <h2 class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">
-                                Herramientas Operativas (12)
+                                Herramientas Operativas (<span id="contadorOperativas">12</span>)
                             </h2>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="font-mono text-[11px] sm:text-xs text-zinc-500 hidden sm:inline">100% en navegador • Sin registro</span>
-                            <div class="flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 rounded-lg p-0.5">
-                                <button id="btnVistaTarjetas" onclick="cambiarVista('tarjetas')" title="Vista tarjetas" class="w-8 h-8 rounded-md flex items-center justify-center transition bg-emerald-500 text-zinc-950">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                            <div class="flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 rounded-lg p-0.5" role="group" aria-label="Cambiar vista de herramientas">
+                                <button id="btnVistaTarjetas" type="button" onclick="cambiarVista('tarjetas')" title="Vista tarjetas" aria-label="Vista tarjetas" aria-pressed="true" class="w-8 h-8 rounded-md flex items-center justify-center transition bg-emerald-500 text-zinc-950">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
                                 </button>
-                                <button id="btnVistaLista" onclick="cambiarVista('lista')" title="Vista lista" class="w-8 h-8 rounded-md flex items-center justify-center transition bg-rose-500 text-white">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                                <button id="btnVistaLista" type="button" onclick="cambiarVista('lista')" title="Vista lista" aria-label="Vista lista" aria-pressed="false" class="w-8 h-8 rounded-md flex items-center justify-center transition text-zinc-400 hover:text-white hover:bg-zinc-800/60">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
                                 </button>
                             </div>
                         </div>
@@ -284,31 +200,31 @@
 
 
                     <div id="gridTarjetas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 pt-1 sm:pt-2 min-w-0">
-                    <!-- 1. GENERADOR JAVA POJO (TARJETA NORMAL) -->
-                    <div class="item-filtrable card-glow group bg-gradient-to-b from-zinc-900/95 to-zinc-950/90 border border-emerald-500/35 hover:border-emerald-400 rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-200 flex flex-col justify-between md:hover:-translate-y-0.5 min-w-0" data-asignatura="prog">
+                    <!-- 1. GENERADOR JAVA POJO -->
+                    <a href="./generador-java/" data-asignatura="prog" class="item-filtrable card-glow group bg-gradient-to-b from-zinc-900/95 to-zinc-950/90 border border-emerald-500/35 hover:border-emerald-400 rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-200 flex flex-col justify-between md:hover:-translate-y-0.5 min-w-0">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                    <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">? PROG</span>
-                                    <span class="text-zinc-500 hidden sm:inline">� Java / JPA / Lombok</span>
+                                    <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">☕ PROG</span>
+                                    <span class="text-zinc-500 hidden sm:inline">• Java / JPA / Lombok</span>
                                 </div>
-                                <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">? Operativa</span>
+                                <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
                             </div>
-                            <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Generador de Clases Java (POJO & Hibernate)</h3>
-                            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Dise�a entidades sin c�digo repetitivo: constructores, getters, setters, toString y anotaciones JPA.</p>
+                            <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Generador de Clases Java (POJO &amp; Hibernate)</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Diseña entidades sin código repetitivo: constructores, getters, setters, toString y anotaciones JPA.</p>
                         </div>
-                        <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                            <span class="text-zinc-500 truncate">./generador-java/</span>
-                            <a href="./generador-java/" class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir generador ?</a>
+                        <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                            <span class="text-zinc-500 truncate min-w-0 flex-1">./generador-java/</span>
+                            <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir generador →</span>
                         </div>
-                    </div>
+                    </a>
 
                         <!-- 2. GENERADOR CRUD -->
                         <a href="./generador-crud/" data-asignatura="ad-bbdd" class="item-filtrable card-glow group bg-gradient-to-b from-zinc-900/95 to-zinc-950/90 border border-emerald-500/35 hover:border-emerald-400 rounded-2xl sm:rounded-3xl p-5 sm:p-7 transition-all duration-200 flex flex-col justify-between md:hover:-translate-y-0.5 min-w-0">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD & BBDD</span>
+                                        <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD &amp; BBDD</span>
                                         <span class="text-zinc-500 hidden sm:inline">• JDBC + Hibernate + SQL</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
@@ -316,8 +232,8 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Generador Automático de CRUD en Java</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Genera DAO completo con insertar, findAll, findById, update y delete a partir de una clase Java.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./generador-crud/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./generador-crud/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Generar CRUD →</span>
                             </div>
                         </a>
@@ -327,7 +243,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD & BBDD</span>
+                                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD &amp; BBDD</span>
                                         <span class="text-zinc-500 hidden sm:inline">• MySQL / Postgres</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">
@@ -341,8 +257,8 @@
                                     Pega el script SQL de tu base de datos y genera al instante la clase Java con <code class="text-zinc-200">@Entity</code>, <code class="text-zinc-200">@Column</code>, paso automático a <code class="text-zinc-200">camelCase</code> y detección de claves foráneas (<code class="text-zinc-200">@ManyToOne</code>).
                                 </p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./conversor-sql/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./conversor-sql/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir conversor →</span>
                             </div>
                         </a>
@@ -352,8 +268,8 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🎨 DI & Web • APIs</span>
-                                        <span class="text-zinc-500 hidden sm:inline">• REST / Flutter / Java</span>
+                                        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🎨 DI &amp; Web</span>
+                                        <span class="text-zinc-500 hidden sm:inline">• APIs REST / Flutter / Java</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">
                                         ● Operativa
@@ -366,8 +282,8 @@
                                     Formatea, minifica y detecta errores de sintaxis en respuestas de APIs REST, o convierte cualquier JSON directamente en clases de <strong class="text-zinc-200">Java, Dart (Flutter) o TypeScript</strong>.
                                 </p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./formateador-json/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./formateador-json/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir suite JSON →</span>
                             </div>
                         </a>
@@ -377,7 +293,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-violet-500/15 text-violet-400 border border-violet-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">📊 General DAM</span>
+                                        <span class="bg-violet-500/15 text-violet-400 border border-violet-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">📊 General</span>
                                         <span class="text-zinc-500 hidden sm:inline">• Media ponderada</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">
@@ -391,8 +307,8 @@
                                     Suma módulos con sus créditos ECTS y calcula tu media final del ciclo al instante. Incluye simulador de nota necesaria para aprobar.
                                 </p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./calculadora-notas/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./calculadora-notas/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir calculadora →</span>
                             </div>
                         </a>
@@ -402,7 +318,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD & BBDD</span>
+                                        <span class="bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🗄️ AD &amp; BBDD</span>
                                         <span class="text-zinc-500 hidden sm:inline">• SQL Beautifier</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">
@@ -416,8 +332,8 @@
                                     Pega tu consulta SQL y obtén una versión indentada, legible y con palabras clave resaltadas. Detecta errores de sintaxis básicos.
                                 </p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./formateador-sql/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./formateador-sql/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir formateador →</span>
                             </div>
                         </a>
@@ -427,7 +343,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐙 Git & Proyectos</span>
+                                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐙 Git &amp; Proyectos</span>
                                         <span class="text-zinc-500 hidden sm:inline">• Java / Maven / Node</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">
@@ -441,8 +357,8 @@
                                     Marca tu stack (Java, Maven, Gradle, Node, Python, IDEs) y genera un .gitignore listo para copiar en tu repositorio.
                                 </p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./generador-gitignore/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./generador-gitignore/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Generar .gitignore →</span>
                             </div>
                         </a>
@@ -460,8 +376,8 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Conversor de Bases Numéricas</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Convierte al instante entre decimal, binario, octal y hexadecimal.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./conversor-bases/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./conversor-bases/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir conversor →</span>
                             </div>
                         </a>
@@ -471,16 +387,16 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🎨 PROG • Web</span>
-                                        <span class="text-zinc-500 hidden sm:inline">• Regex</span>
+                                        <span class="bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">☕ PROG</span>
+                                        <span class="text-zinc-500 hidden sm:inline">• Patrones y coincidencias</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
                                 </div>
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Validador de Expresiones Regulares</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Prueba tu regex en tiempo real y visualiza las coincidencias.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./validador-regex/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./validador-regex/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Validar regex →</span>
                             </div>
                         </a>
@@ -490,7 +406,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐙 Git & Proyectos</span>
+                                        <span class="bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐙 Git &amp; Proyectos</span>
                                         <span class="text-zinc-500 hidden sm:inline">• README.md</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
@@ -498,8 +414,8 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Generador de README.md</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Genera un README profesional para tus proyectos en segundos.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./generador-readme/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./generador-readme/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Generar README →</span>
                             </div>
                         </a>
@@ -509,7 +425,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐳 Sistemas</span>
+                                        <span class="bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">🐳 Sistemas &amp; SGE</span>
                                         <span class="text-zinc-500 hidden sm:inline">• IPv4 CIDR</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
@@ -517,8 +433,8 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Calculadora de Subnetting IPv4</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Calcula subred, máscara, broadcast y rango de hosts.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./subnetting/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./subnetting/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Calcular subred →</span>
                             </div>
                         </a>
@@ -528,7 +444,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 font-mono text-[11px] sm:text-xs">
-                                        <span class="bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">⏱️ General</span>
+                                        <span class="bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2.5 py-0.5 sm:py-1 rounded-lg font-semibold">📊 General</span>
                                         <span class="text-zinc-500 hidden sm:inline">• Pomodoro</span>
                                     </div>
                                     <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 sm:px-2.5 py-0.5 rounded-md font-semibold shrink-0">● Operativa</span>
@@ -536,8 +452,8 @@
                                 <h3 class="text-base sm:text-xl font-extrabold text-white group-hover:text-emerald-400 transition leading-snug">Pomodoro de Estudio</h3>
                                 <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">Temporizador para sesiones de estudio enfocadas.</p>
                             </div>
-                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between font-mono text-xs">
-                                <span class="text-zinc-500 truncate">./pomodoro/</span>
+                            <div class="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3 font-mono text-xs">
+                                <span class="text-zinc-500 truncate min-w-0 flex-1">./pomodoro/</span>
                                 <span class="text-emerald-400 font-bold group-hover:translate-x-1 transition-transform shrink-0">Abrir pomodoro →</span>
                             </div>
                         </a>
@@ -553,17 +469,17 @@
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./generador-crud/" data-asignatura="ad-bbdd" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD & BBDD</span>
-                        <span class="font-bold text-white truncate">Generador Automático de CRUD en Java + Queries SQL</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD &amp; BBDD</span>
+                        <span class="font-bold text-white truncate">Generador Automático de CRUD en Java</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./conversor-sql/" data-asignatura="ad-bbdd" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD & BBDD</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD &amp; BBDD</span>
                         <span class="font-bold text-white truncate">Conversor SQL CREATE TABLE → Entidad JPA</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./formateador-json/" data-asignatura="di-web" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">🎨 DI & Web</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">🎨 DI &amp; Web</span>
                         <span class="font-bold text-white truncate">Validador JSON + Generador de Clases</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
@@ -573,12 +489,12 @@
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./formateador-sql/" data-asignatura="ad-bbdd" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD & BBDD</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-md">🗄️ AD &amp; BBDD</span>
                         <span class="font-bold text-white truncate">Formateador y Validador SQL</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./generador-gitignore/" data-asignatura="git" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md">🐙 Git & Proyectos</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md">🐙 Git &amp; Proyectos</span>
                         <span class="font-bold text-white truncate">Generador de .gitignore</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
@@ -588,22 +504,22 @@
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./validador-regex/" data-asignatura="prog" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">🎨 PROG</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-amber-500/15 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-md">☕ PROG</span>
                         <span class="font-bold text-white truncate">Validador de Expresiones Regulares</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./generador-readme/" data-asignatura="git" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md">🐙 Git & Proyectos</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-md">🐙 Git &amp; Proyectos</span>
                         <span class="font-bold text-white truncate">Generador de README.md</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./subnetting/" data-asignatura="sistemas" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded-md">🐳 Sistemas & SGE</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-sky-500/15 text-sky-400 border border-sky-500/30 px-2 py-0.5 rounded-md">🐳 Sistemas &amp; SGE</span>
                         <span class="font-bold text-white truncate">Calculadora de Subnetting IPv4</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
                     <a href="./pomodoro/" data-asignatura="general" class="item-filtrable flex items-center gap-3 w-full bg-zinc-900/60 hover:bg-zinc-900 border border-zinc-800 hover:border-emerald-500/40 rounded-xl px-4 py-2.5 transition min-w-0">
-                        <span class="shrink-0 font-mono text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-md">⏱️ General</span>
+                        <span class="shrink-0 font-mono text-[10px] bg-rose-500/15 text-rose-400 border border-rose-500/30 px-2 py-0.5 rounded-md">📊 General</span>
                         <span class="font-bold text-white truncate">Pomodoro de Estudio</span>
                         <span class="ml-auto text-emerald-400 text-xs font-mono shrink-0">Abrir →</span>
                     </a>
@@ -644,7 +560,7 @@
                         <div data-asignatura="sistemas" class="item-filtrable group bg-zinc-900/50 hover:bg-zinc-900/90 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-3.5 transition-all duration-200 md:hover:-translate-y-0.5 min-w-0">
                             <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono text-[10px] text-sky-400 bg-sky-950/60 border border-sky-800/50 px-2 py-0.5 rounded font-medium">🐳 Sistemas & SGE</span>
+                                    <span class="font-mono text-[10px] text-sky-400 bg-sky-950/60 border border-sky-800/50 px-2 py-0.5 rounded font-medium">🐳 Sistemas &amp; SGE</span>
                                     <h3 class="text-sm font-bold text-zinc-100 group-hover:text-emerald-400 transition">Generador docker-compose.yml</h3>
                                 </div>
                                 <p class="text-xs text-zinc-400 leading-relaxed">Configura en 2 clics contenedores con volúmenes persistentes para MySQL, PostgreSQL, Mongo u Odoo.</p>
@@ -655,7 +571,7 @@
                         <div data-asignatura="ad-bbdd" class="item-filtrable group bg-zinc-900/50 hover:bg-zinc-900/90 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-3.5 transition-all duration-200 md:hover:-translate-y-0.5 min-w-0">
                             <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono text-[10px] text-orange-400 bg-orange-950/60 border border-orange-800/50 px-2 py-0.5 rounded font-medium">🗄️ AD & BBDD</span>
+                                    <span class="font-mono text-[10px] text-orange-400 bg-orange-950/60 border border-orange-800/50 px-2 py-0.5 rounded font-medium">🗄️ AD &amp; BBDD</span>
                                     <h3 class="text-sm font-bold text-zinc-100 group-hover:text-emerald-400 transition">Conversor XML ⇄ JSON & XPath</h3>
                                 </div>
                                 <p class="text-xs text-zinc-400 leading-relaxed">Transforma documentos XML a JSON y evalúa expresiones XPath en tiempo real.</p>
@@ -666,7 +582,7 @@
                         <div data-asignatura="sistemas" class="item-filtrable group bg-zinc-900/50 hover:bg-zinc-900/90 border border-zinc-800/80 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 flex items-start justify-between gap-3.5 transition-all duration-200 md:hover:-translate-y-0.5 min-w-0">
                             <div class="space-y-1.5 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-mono text-[10px] text-indigo-400 bg-indigo-950/60 border border-indigo-800/50 px-2 py-0.5 rounded font-medium">🐳 Sistemas & SGE</span>
+                                    <span class="font-mono text-[10px] text-indigo-400 bg-indigo-950/60 border border-indigo-800/50 px-2 py-0.5 rounded font-medium">🐳 Sistemas &amp; SGE</span>
                                     <h3 class="text-sm font-bold text-zinc-100 group-hover:text-emerald-400 transition">Calculadora Subnetting IPv4 + Media FP</h3>
                                 </div>
                                 <p class="text-xs text-zinc-400 leading-relaxed">Cálculo instantáneo de subredes CIDR/VLSM y simulador de nota media ponderada del ciclo.</p>
@@ -1636,14 +1552,14 @@ WantedBy=multi-user.target</pre>
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <span class="font-mono text-[10px] sm:text-[11px] text-emerald-400 bg-emerald-950/60 border-emerald-800/60 px-2.5 py-0.5 rounded-md font-medium truncate">🐙 Git • Avanzado</span>
-                                <button onclick="copiarSnippet('git', this)" class="shrink-0 font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-3 py-1 rounded-lg border border-zinc-700 transition font-semibold">Copiar</button>
+                                <button onclick="copiarSnippet('dic51', this)" class="shrink-0 font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-emerald-400 px-3 py-1 rounded-lg border border-zinc-700 transition font-semibold">Copiar</button>
                             </div>
                             <h3 class="text-sm sm:text-base font-bold text-white mb-1">Rebase interactivo</h3>
                             <p class="text-xs text-zinc-400 mb-3">Reescribir historial.</p>
                         </div>
                         <div class="bg-zinc-950 rounded-xl border border-zinc-800/90 overflow-hidden min-w-0">
                             <div class="bg-zinc-900/70 px-3 py-1.5 border-b border-zinc-800/80 text-[10px] font-mono text-zinc-500 flex justify-between"><span>git</span><span>Shell</span></div>
-                            <pre id="git" class="p-3 sm:p-3.5 text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">git rebase -i HEAD~3</pre>
+                            <pre id="dic51" class="p-3 sm:p-3.5 text-[11px] text-zinc-300 overflow-x-auto leading-relaxed">git rebase -i HEAD~3</pre>
                         </div>
                     </div>                    <!-- Snippet dic50 -->
                     <div data-asignatura="git" class="item-filtrable card-glow bg-zinc-900/90 border border-zinc-800 hover:border-zinc-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition min-w-0">
@@ -1828,7 +1744,7 @@ jedis.close();</pre>
             </div>
 
             <!-- BANNER RECURSOS & APUNTES -->
-            <section class="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-zinc-900">
+            <section id="recursos" class="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-zinc-900 docs-section">
                 <div class="card-glow bg-gradient-to-r from-zinc-900/80 via-zinc-900/60 to-emerald-950/20 border border-zinc-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-5">
                     <div class="space-y-1.5">
                         <div class="flex items-center gap-2">
@@ -1845,6 +1761,66 @@ jedis.close();</pre>
                             ⚡ Packs Gumroad
                         </a>
                     </div>
+                </div>
+            </section>
+
+            <!-- DOCUMENTACIÓN DEL WORKSPACE (visible en ambas vistas) -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-hub-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-hub-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación del workspace</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🛠️ Herramientas operativas (12)</h3>
+                        <p>Utilidades interactivas que funcionan íntegramente en el navegador. Cada tarjeta abre una página propia con su documentación de uso al final.</p>
+                        <ul class="mt-2 space-y-1">
+                            <li><strong class="text-zinc-300">PROG:</strong> Generador Java (POJO/JPA), Conversor de bases, Validador Regex.</li>
+                            <li><strong class="text-zinc-300">AD &amp; BBDD:</strong> Generador CRUD Java, Conversor SQL a JPA, Formateador SQL.</li>
+                            <li><strong class="text-zinc-300">DI &amp; Web:</strong> Suite JSON (formatear, minificar y generar clases).</li>
+                            <li><strong class="text-zinc-300">Git &amp; Proyectos:</strong> Generador de .gitignore y de README.md.</li>
+                            <li><strong class="text-zinc-300">Sistemas &amp; SGE:</strong> Calculadora de subnetting IPv4.</li>
+                            <li><strong class="text-zinc-300">General:</strong> Calculadora de nota media ponderada y Pomodoro.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>📚 Diccionario &amp; snippets (60)</h3>
+                        <p>Cambia a la pestaña <strong class="text-zinc-300">Diccionario</strong> del encabezado para consultar 60 bloques de código y soluciones a errores típicos de DAM/DAW, agrupados por asignatura.</p>
+                        <ul class="mt-2 space-y-1">
+                            <li>Filtra por módulo con las categorías o escribe en el buscador.</li>
+                            <li>Pulsa <code>Copiar</code> en cualquier snippet para llevarlo al portapapeles.</li>
+                            <li>Los filtros de asignatura y texto se aplican a la vista activa.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔎 Búsqueda, filtros y atajos</h3>
+                        <ul class="space-y-1">
+                            <li>Pulsa <code>/</code> en cualquier momento para enfocar el buscador.</li>
+                            <li>Pulsa <code>Esc</code> dentro del buscador para limpiar el texto y salir.</li>
+                            <li>Usa las flechas <code>←</code> / <code>→</code> o arrastra la barra de categorías para desplazarla.</li>
+                            <li>El interruptor tarjetas/lista cambia la presentación de las herramientas operativas.</li>
+                            <li>Si no hay resultados, puedes restablecer los filtros desde el estado vacío.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🧪 En desarrollo y sugerencias</h3>
+                        <p>Los bloques <em>En desarrollo</em> son ideas planificadas que aún no están operativas: hilos/sockets TCP, docker-compose.yml, conversor XML/JSON/XPath y subnetting + media FP.</p>
+                        <p class="mt-2">Puedes proponer mejoras, reportar fallos o votar prioridades desde <a href="./sugerencias/" class="text-emerald-400 hover:underline">Sugerencias</a>.</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔐 Privacidad y datos</h3>
+                        <p>No hay registro ni cuentas: el procesamiento de texto, JSON, SQL, clases y notas ocurre en tu navegador. No se envían tus datos a servidores propios.</p>
+                        <p class="mt-2">El sitio carga fuentes de Google Fonts, Tailwind CDN y bloques publicitarios de terceros; consulta <a href="./privacidad/" class="text-emerald-400 hover:underline">Privacidad</a> y <a href="./terminos/" class="text-emerald-400 hover:underline">Términos</a>.</p>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🧭 Navegación del sitio</h3>
+                        <ul class="space-y-1">
+                            <li><a href="./changelog/" class="text-emerald-400 hover:underline">Changelog</a>: historial de versiones y cambios.</li>
+                            <li><a href="./contacto/" class="text-emerald-400 hover:underline">Contacto</a>: email y GitHub del proyecto.</li>
+                            <li><a href="./foro/" class="text-emerald-400 hover:underline">Foro</a>: espacio de ayuda en preparación.</li>
+                            <li><a href="#recursos" class="text-emerald-400 hover:underline">Apoya a los creadores</a>: apuntes y plantillas.</li>
+                        </ul>
+                    </article>
                 </div>
             </section>
 
@@ -1890,174 +1866,178 @@ jedis.close();</pre>
     </footer>
 
     <script>
+        // =====================================================================
+        // Hub TDT Studio — estado, vistas, filtros, búsqueda y carrusel
+        // =====================================================================
         let modoActual = 'herramientas';
         let asignaturaActual = 'todas';
         let vistaHerramientasModo = 'tarjetas';
 
-        function toggleBuscador() {
-            const wrap = document.getElementById('buscadorWrap');
-            const btn = document.getElementById('btnLupa');
-            if (wrap.classList.contains('hidden')) {
-                wrap.classList.remove('hidden');
-                btn.classList.add('hidden');
-                document.getElementById('inputBuscador').focus();
-            } else {
-                wrap.classList.add('hidden');
-                btn.classList.remove('hidden');
-            }
-        }
+        const CLASES_TAB_BASE = 'w-full md:w-auto px-2.5 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2.5';
+        const CLASES_TAB_ACTIVA = `${CLASES_TAB_BASE} bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/10`;
+        const CLASES_TAB_INACTIVA = `${CLASES_TAB_BASE} text-zinc-400 hover:text-white hover:bg-zinc-800/60`;
 
+        const CLASES_VISTA_BASE = 'w-8 h-8 rounded-md flex items-center justify-center transition';
+        const CLASES_VISTA_ACTIVA = `${CLASES_VISTA_BASE} bg-emerald-500 text-zinc-950`;
+        const CLASES_VISTA_INACTIVA = `${CLASES_VISTA_BASE} text-zinc-400 hover:text-white hover:bg-zinc-800/60`;
+
+        const CLASES_ASIG_INACTIVA = 'asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2';
+        const CLASES_ASIG_ACTIVA = 'asig-btn shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-semibold transition-all flex items-center gap-1.5 md:gap-2 shadow-sm';
+
+        const barraAsignaturas = document.getElementById('barraAsignaturas');
+        const btnCatPrev = document.getElementById('btnCatPrev');
+        const btnCatNext = document.getElementById('btnCatNext');
+
+        /* Cambia entre la vista de tarjetas y la lista compacta. */
         function cambiarVista(modo) {
             vistaHerramientasModo = modo;
             const grid = document.getElementById('gridTarjetas');
             const lista = document.getElementById('listaCompacta');
             const btnT = document.getElementById('btnVistaTarjetas');
             const btnL = document.getElementById('btnVistaLista');
-            const claseActivaVerde = 'w-8 h-8 rounded-md flex items-center justify-center transition bg-emerald-500 text-zinc-950';
-            const claseInactivaRojo = 'w-8 h-8 rounded-md flex items-center justify-center transition bg-rose-500 text-white';
-            if (modo === 'tarjetas') {
-                grid.classList.remove('hidden');
-                lista.classList.add('hidden');
-                btnT.className = claseActivaVerde;
-                btnL.className = claseInactivaRojo;
-            } else {
-                grid.classList.add('hidden');
-                lista.classList.remove('hidden');
-                btnT.className = claseInactivaRojo;
-                btnL.className = claseActivaVerde;
-            }
+            const esTarjetas = modo === 'tarjetas';
+            grid.classList.toggle('hidden', !esTarjetas);
+            lista.classList.toggle('hidden', esTarjetas);
+            btnT.className = esTarjetas ? CLASES_VISTA_ACTIVA : CLASES_VISTA_INACTIVA;
+            btnL.className = esTarjetas ? CLASES_VISTA_INACTIVA : CLASES_VISTA_ACTIVA;
+            btnT.setAttribute('aria-pressed', String(esTarjetas));
+            btnL.setAttribute('aria-pressed', String(!esTarjetas));
+            aplicarFiltros();
         }
 
+        /* Desplaza el carril de categorías una fracción de su ancho visible. */
         function scrollCategorias(dir) {
-            const el = document.getElementById('barraAsignaturas');
-            el.scrollBy({ left: dir * 140, behavior: 'smooth' });
+            if (!barraAsignaturas) return;
+            const cantidad = Math.max(220, barraAsignaturas.clientWidth * 0.65);
+            barraAsignaturas.scrollBy({ left: dir * cantidad, behavior: 'smooth' });
         }
 
-        // Scroll horizontal con rueda de ratón y arrastrando en PC
-        const sliderAsignaturas = document.getElementById('barraAsignaturas');
-        let isDown = false;
-        let startX;
-        let scrollLeft;
+        /* Habilita/deshabilita las flechas según la posición del scroll. */
+        function actualizarBotonesCarrusel() {
+            if (!barraAsignaturas || !btnCatPrev || !btnCatNext) return;
+            const maxScroll = Math.max(0, barraAsignaturas.scrollWidth - barraAsignaturas.clientWidth);
+            btnCatPrev.disabled = barraAsignaturas.scrollLeft <= 2;
+            btnCatNext.disabled = barraAsignaturas.scrollLeft >= maxScroll - 2;
+        }
 
-        sliderAsignaturas.addEventListener('wheel', (e) => {
-            if (e.deltaY !== 0) {
+        if (barraAsignaturas) {
+            barraAsignaturas.addEventListener('scroll', actualizarBotonesCarrusel, { passive: true });
+            window.addEventListener('resize', actualizarBotonesCarrusel);
+
+            // Arrastre horizontal con ratón en escritorio (el táctil usa el scroll nativo).
+            let isDown = false;
+            let startX = 0;
+            let scrollLeft = 0;
+            barraAsignaturas.addEventListener('mousedown', (e) => {
+                isDown = true;
+                startX = e.pageX - barraAsignaturas.offsetLeft;
+                scrollLeft = barraAsignaturas.scrollLeft;
+            });
+            window.addEventListener('mouseup', () => { isDown = false; });
+            barraAsignaturas.addEventListener('mouseleave', () => { isDown = false; });
+            barraAsignaturas.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
                 e.preventDefault();
-                sliderAsignaturas.scrollLeft += e.deltaY;
-            }
-        }, { passive: false });
+                const x = e.pageX - barraAsignaturas.offsetLeft;
+                barraAsignaturas.scrollLeft = scrollLeft - (x - startX) * 1.2;
+            });
+        }
 
-        sliderAsignaturas.addEventListener('mousedown', (e) => {
-            isDown = true;
-            startX = e.pageX - sliderAsignaturas.offsetLeft;
-            scrollLeft = sliderAsignaturas.scrollLeft;
-        });
-        sliderAsignaturas.addEventListener('mouseleave', () => { isDown = false; });
-        sliderAsignaturas.addEventListener('mouseup', () => { isDown = false; });
-        sliderAsignaturas.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - sliderAsignaturas.offsetLeft;
-            const walk = (x - startX) * 1.5;
-            sliderAsignaturas.scrollLeft = scrollLeft - walk;
-        });
-
-        // Atajo '/' para buscar
+        // Atajos de teclado: '/' enfoca el buscador y Esc lo limpia.
         document.addEventListener('keydown', (e) => {
-            const tag = document.activeElement.tagName;
+            const activo = document.activeElement;
+            const tag = activo ? activo.tagName : '';
+            const esEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (activo && activo.isContentEditable);
             const buscador = document.getElementById('inputBuscador');
-            if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+            if (e.key === '/' && !esEditable && buscador) {
                 e.preventDefault();
-                const wrap = document.getElementById('buscadorWrap');
-                if (wrap.classList.contains('hidden')) toggleBuscador();
                 buscador.focus();
-            } else if (e.key === 'Escape' && document.activeElement === buscador) {
+                buscador.select();
+            } else if (e.key === 'Escape' && activo === buscador) {
                 buscador.value = '';
                 buscador.blur();
                 aplicarFiltros();
             }
         });
 
+        /* Cambia entre Herramientas y Diccionario. */
         function cambiarModo(modo) {
             modoActual = modo;
-            const vistaH = document.getElementById('vistaHerramientas');
-            const vistaD = document.getElementById('vistaDiccionario');
+            const esHerramientas = modo === 'herramientas';
+            document.getElementById('vistaHerramientas').classList.toggle('hidden', !esHerramientas);
+            document.getElementById('vistaDiccionario').classList.toggle('hidden', esHerramientas);
             const tabH = document.getElementById('tabHerramientas');
             const tabD = document.getElementById('tabDiccionario');
+            tabH.className = esHerramientas ? CLASES_TAB_ACTIVA : CLASES_TAB_INACTIVA;
+            tabD.className = esHerramientas ? CLASES_TAB_INACTIVA : CLASES_TAB_ACTIVA;
+            tabH.setAttribute('aria-selected', String(esHerramientas));
+            tabD.setAttribute('aria-selected', String(!esHerramientas));
+            aplicarFiltros();
+        }
 
-            const claseActiva = 'w-full md:w-auto px-2.5 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2.5 bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/10';
-            const claseInactiva = 'w-full md:w-auto px-2.5 sm:px-4 md:px-5 py-2 md:py-2.5 rounded-lg md:rounded-xl font-mono text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2.5 text-zinc-400 hover:text-white hover:bg-zinc-800/60';
-
-            if (modo === 'herramientas') {
-                vistaH.classList.remove('hidden');
-                vistaD.classList.add('hidden');
-                tabH.className = claseActiva;
-                tabD.className = claseInactiva;
-            } else {
-                vistaD.classList.remove('hidden');
-                vistaH.classList.add('hidden');
-                tabD.className = claseActiva;
-                tabH.className = claseInactiva;
+        /* Activa una categoría y refresca el filtrado. */
+        function filtrarPorAsignatura(asig, botonPulsado) {
+            asignaturaActual = asig;
+            document.querySelectorAll('.asig-btn').forEach((btn) => {
+                btn.className = CLASES_ASIG_INACTIVA;
+                btn.setAttribute('aria-selected', 'false');
+            });
+            if (botonPulsado) {
+                botonPulsado.className = CLASES_ASIG_ACTIVA;
+                botonPulsado.setAttribute('aria-selected', 'true');
             }
             aplicarFiltros();
         }
 
-        function filtrarPorAsignatura(asig, botonPulsado) {
-            asignaturaActual = asig;
-            const claseAsigInactiva = 'asig-btn shrink-0 bg-zinc-900/60 hover:bg-zinc-900 text-zinc-300 hover:text-white border border-zinc-800/80 hover:border-zinc-700 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-medium transition-all flex items-center gap-1.5 md:gap-2';
-            const claseAsigActiva = 'asig-btn shrink-0 bg-emerald-500/15 text-emerald-400 border border-emerald-500/40 px-3 md:px-4 py-1.5 md:py-2 rounded-lg md:rounded-xl font-semibold transition-all flex items-center gap-1.5 md:gap-2 shadow-sm';
-
-            document.querySelectorAll('.asig-btn').forEach(btn => {
-                btn.className = claseAsigInactiva;
-            });
-            botonPulsado.className = claseAsigActiva;
-            aplicarFiltros();
-        }
-
+        /* Filtra por asignatura + texto en la vista activa y actualiza contadores. */
         function aplicarFiltros() {
-            const texto = document.getElementById('inputBuscador').value.toLowerCase().trim();
-            const contenedorActivo = (modoActual === 'herramientas') 
-                ? document.getElementById('vistaHerramientas') 
+            const input = document.getElementById('inputBuscador');
+            const texto = input ? input.value.toLowerCase().trim() : '';
+            const contenedorActivo = modoActual === 'herramientas'
+                ? document.getElementById('vistaHerramientas')
                 : document.getElementById('vistaDiccionario');
 
             let visibles = 0;
-            contenedorActivo.querySelectorAll('.item-filtrable').forEach(item => {
-                const asigsItem = item.getAttribute('data-asignatura') || '';
-                const coincideAsig = (asignaturaActual === 'todas') || asigsItem.includes(asignaturaActual);
-                const coincideTexto = item.textContent.toLowerCase().includes(texto);
-
-                if (coincideAsig && coincideTexto) {
-                    item.style.display = '';
-                    visibles++;
-                } else {
-                    item.style.display = 'none';
-                }
+            contenedorActivo.querySelectorAll('.item-filtrable').forEach((item) => {
+                const asigsItem = (item.getAttribute('data-asignatura') || '').split(/\s+/);
+                const coincideAsig = asignaturaActual === 'todas' || asigsItem.includes(asignaturaActual);
+                const coincideTexto = !texto || item.textContent.toLowerCase().includes(texto);
+                const visible = coincideAsig && coincideTexto;
+                item.style.display = visible ? '' : 'none';
+                if (visible) visibles++;
             });
 
-            const estadoVacio = document.getElementById('estadoVacio');
-            if (visibles === 0) {
-                estadoVacio.classList.remove('hidden');
-            } else {
-                estadoVacio.classList.add('hidden');
+            // Contador de operativas: solo la representación visible (tarjetas o lista).
+            if (modoActual === 'herramientas') {
+                const vistaActiva = vistaHerramientasModo === 'tarjetas'
+                    ? document.getElementById('gridTarjetas')
+                    : document.getElementById('listaCompacta');
+                const operativasVisibles = Array.from(vistaActiva.querySelectorAll('.item-filtrable'))
+                    .filter((el) => el.style.display !== 'none').length;
+                const contador = document.getElementById('contadorOperativas');
+                if (contador) contador.textContent = String(operativasVisibles);
             }
+
+            document.getElementById('estadoVacio').classList.toggle('hidden', visibles > 0);
         }
 
+        /* Restablece búsqueda y categoría. */
         function limpiarBusqueda() {
             document.getElementById('inputBuscador').value = '';
-            const primerBoton = document.querySelector('.asig-btn');
-            filtrarPorAsignatura('todas', primerBoton);
+            filtrarPorAsignatura('todas', document.querySelector('.asig-btn'));
         }
 
+        /* Copia un snippet del diccionario con feedback en el botón. */
         function copiarSnippet(idElemento, boton) {
-            const texto = document.getElementById(idElemento).innerText;
-            navigator.clipboard.writeText(texto);
-            const original = boton.textContent;
-            boton.textContent = '¡Copiado! ✓';
-            boton.classList.add('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
-            setTimeout(() => {
-                boton.textContent = original;
-                boton.classList.remove('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
-            }, 1800);
+            const nodo = document.getElementById(idElemento);
+            if (!nodo) return;
+            copiarConFeedback(nodo.innerText, boton, '¡Copiado! ✓');
         }
+
+        // Estado inicial de flechas y filtros.
+        actualizarBotonesCarrusel();
+        window.addEventListener('load', actualizarBotonesCarrusel);
+        aplicarFiltros();
     </script>
 </body>
 </html>

@@ -9,62 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #09090b !important;
-            color: #e4e4e7 !important;
-            font-family: 'Inter', system-ui, sans-serif;
-            overflow-x: clip;
-            width: 100%;
-        }
-        /* Patrón de cuadrícula técnica sutil */
-        .bg-grid-pattern {
-            background-image: 
-                linear-gradient(to right, rgba(39, 39, 42, 0.35) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(39, 39, 42, 0.35) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
-            mask-image: radial-gradient(ellipse 90% 60% at 50% 15%, #000 55%, transparent 100%);
-        }
-        code, pre, input.font-mono, select.font-mono, .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 3px;
-        }
-        .custom-scroll::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-        /* Scrollbar para bloques de código */
-        pre::-webkit-scrollbar {
-            height: 6px;
-        }
-        pre::-webkit-scrollbar-track {
-            background: #09090b;
-            border-radius: 4px;
-        }
-        pre::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 4px;
-        }
-        pre::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-        /* Efecto brillo en tarjetas */
-        .card-glow {
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.03), 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-        }
-        .card-glow:hover {
-            box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 25px 50px -12px rgba(16, 185, 129, 0.08);
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/theme.css">
+    <script src="../assets/common.js"></script>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-zinc-950 min-h-screen flex flex-col bg-[#09090b] relative">
 
@@ -152,8 +98,8 @@
                         <div class="flex items-center justify-between mb-2">
                             <label class="font-mono text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Atributos de la Clase</label>
                             <div class="flex items-center gap-3 font-mono text-xs">
-                                <button onclick="vaciarAtributos()" class="text-zinc-400 hover:text-rose-400 transition">Vaciar</button>
-                                <button onclick="cargarEjemplo()" class="text-emerald-400 hover:underline font-semibold">Cargar ejemplo</button>
+                                <button type="button" onclick="vaciarAtributos()" class="text-zinc-400 hover:text-rose-400 transition">Vaciar</button>
+                                <button type="button" onclick="cargarEjemplo()" class="text-emerald-400 hover:underline font-semibold">Cargar ejemplo</button>
                             </div>
                         </div>
 
@@ -164,7 +110,7 @@
 
                         <!-- Botón discreto para añadir atributo -->
                         <div class="mt-3">
-                            <button onclick="agregarFilaAtributo()" class="font-mono text-xs text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5 py-1 focus:outline-none font-semibold">
+                            <button type="button" onclick="agregarFilaAtributo()" class="font-mono text-xs text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5 py-1 focus:outline-none font-semibold">
                                 <span class="text-base leading-none">+</span> Añadir atributo
                             </button>
                         </div>
@@ -209,10 +155,10 @@
                             <span id="fileNameLabel" class="ml-2 font-mono text-xs text-zinc-300 font-semibold">Alumno.java</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="descargarArchivo()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 rounded-xl border border-zinc-700 transition font-medium">
+                            <button type="button" onclick="descargarArchivo()" class="font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-3 py-1.5 rounded-xl border border-zinc-700 transition font-medium">
                                 ⬇ Descargar .java
                             </button>
-                            <button onclick="copiarCodigo()" id="btnCopiar" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-3.5 py-1.5 rounded-xl transition shadow-sm">
+                            <button type="button" onclick="copiarCodigo()" id="btnCopiar" class="font-mono text-xs bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-3.5 py-1.5 rounded-xl transition shadow-sm">
                                 Copiar código
                             </button>
                         </div>
@@ -229,10 +175,55 @@
                     <span class="font-mono text-emerald-400 font-semibold">[Tip de Acceso a Datos]</span> 
                     Recuerda que Hibernate exige siempre un <strong>constructor vacío</strong> e implementar <code class="text-zinc-200">Serializable</code> en tus entidades.
                 </div>
-                <a href="../#pack-dam" class="shrink-0 font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2.5 rounded-xl border border-zinc-700 transition font-medium">
-                    Ver Chuletas Hibernate →
+                <a href="../#documentacion" class="shrink-0 font-mono text-xs bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2.5 rounded-xl border border-zinc-700 transition font-medium">
+                    Ver documentación del Hub →
                 </a>
             </div>
+
+            <!-- DOCUMENTACIÓN -->
+            <section id="documentacion" class="mt-8 sm:mt-10 docs-section" aria-labelledby="docs-title">
+                <div class="flex items-center gap-2 mb-4 border-b border-zinc-800/60 pb-2.5">
+                    <span class="font-mono text-xs text-emerald-400">//</span>
+                    <h2 id="docs-title" class="font-mono text-xs sm:text-sm uppercase tracking-wider text-emerald-400 font-bold">Documentación: Generador de Clases Java</h2>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <article class="docs-card">
+                        <h3>🧭 Cómo se usa</h3>
+                        <ol class="space-y-1.5">
+                            <li><span class="docs-step">1</span> Escribe el nombre de la clase y, si quieres, el paquete Java.</li>
+                            <li><span class="docs-step">2</span> Añade atributos con su visibilidad, tipo y nombre. Pulsa <kbd class="bg-zinc-800 border border-zinc-700 px-1.5 py-0.5 rounded text-[11px] text-zinc-200">Intro</kbd> en un campo para pasar al siguiente o crear una fila nueva.</li>
+                            <li><span class="docs-step">3</span> Marca las opciones deseadas y copia o descarga el archivo <code>.java</code> generado.</li>
+                        </ol>
+                    </article>
+                    <article class="docs-card">
+                        <h3>⚙️ Opciones de generación</h3>
+                        <ul class="space-y-1">
+                            <li><code>Hibernate (@Entity)</code>: añade <code>@Entity</code>, <code>@Table</code>, <code>@Id</code>, <code>@GeneratedValue</code> y <code>@Column</code>.</li>
+                            <li><code>Serializable</code>: implementa <code>java.io.Serializable</code>.</li>
+                            <li><code>toString()</code>: genera una representación con todos los atributos.</li>
+                            <li><code>equals &amp; hashCode</code>: compara usando el primer atributo (o el campo <code>id</code> si existe).</li>
+                            <li><code>Lombok</code>: usa <code>@Data</code>, <code>@NoArgsConstructor</code> y <code>@AllArgsConstructor</code> y omite constructores, getters y setters.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>🔤 Convenciones y limpieza</h3>
+                        <ul class="space-y-1">
+                            <li>Los nombres de clase, paquete y atributos se sanean a identificadores Java válidos (se quitan acentos, espacios y símbolos; se evitan palabras reservadas).</li>
+                            <li>Si dos atributos quedan con el mismo nombre, se añade un sufijo numérico (<code>nombre</code>, <code>nombre2</code>...).</li>
+                            <li>La tabla JPA se nombra en plural a partir de la clase (por ejemplo <code>Producto</code> → <code>productos</code>).</li>
+                            <li>El campo <code>@Id</code> es el atributo llamado <code>id</code> o, si no existe, el primero de la lista.</li>
+                        </ul>
+                    </article>
+                    <article class="docs-card">
+                        <h3>💡 Notas</h3>
+                        <ul class="space-y-1">
+                            <li>El código generado usa <code>jakarta.persistence.*</code>. Si tu proyecto usa Java EE clásico, cambia el import a <code>javax.persistence.*</code>.</li>
+                            <li>Tipos como <code>List&lt;String&gt;</code> añaden automáticamente <code>import java.util.List;</code>.</li>
+                            <li>Revisa siempre el resultado antes de compilar; es una plantilla orientativa y todo se genera en tu navegador.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
         </main>
 
@@ -259,22 +250,21 @@
     <script>
         const VISIBILIDADES = ["private", "public", "protected"];
         const TIPOS_JAVA = [
-            "int",
-            "String",
-            "Integer",
-            "Long",
-            "Double",
-            "Boolean",
-            "LocalDate",
-            "LocalDateTime",
-            "long",
-            "double",
-            "boolean",
-            "Float",
-            "BigDecimal",
-            "List<String>",
-            "UUID"
+            "int", "String", "Integer", "Long", "Double", "Boolean",
+            "LocalDate", "LocalDateTime", "long", "double", "boolean",
+            "Float", "BigDecimal", "List<String>", "UUID"
         ];
+
+        const PALABRAS_RESERVADAS_JAVA = new Set([
+            'abstract', 'assert', 'boolean', 'break', 'byte', 'case', 'catch', 'char',
+            'class', 'const', 'continue', 'default', 'do', 'double', 'else', 'enum',
+            'extends', 'final', 'finally', 'float', 'for', 'goto', 'if', 'implements',
+            'import', 'instanceof', 'int', 'interface', 'long', 'native', 'new',
+            'package', 'private', 'protected', 'public', 'return', 'short', 'static',
+            'strictfp', 'super', 'switch', 'synchronized', 'this', 'throw', 'throws',
+            'transient', 'try', 'void', 'volatile', 'while', 'true', 'false', 'null',
+            'var', 'record', 'yield', 'sealed', 'permits', 'non-sealed'
+        ]);
 
         const atributosIniciales = [
             { visibilidad: "private", tipo: "int", nombre: "id" },
@@ -285,6 +275,73 @@
             { visibilidad: "private", tipo: "boolean", nombre: "repetidor" }
         ];
 
+        function quitarAcentos(texto) {
+            return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function palabrasIdentificador(texto) {
+            return quitarAcentos(texto).replace(/[^A-Za-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        }
+
+        function sanearClase(texto) {
+            const partes = palabrasIdentificador(texto);
+            let res = partes.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+            if (!res) return 'MiClase';
+            if (/^[0-9]/.test(res)) res = 'Clase' + res;
+            if (PALABRAS_RESERVADAS_JAVA.has(res.toLowerCase()) && res === res.toLowerCase()) res += 'Entidad';
+            return res;
+        }
+
+        function sanearCampo(texto) {
+            const partes = palabrasIdentificador(texto);
+            if (!partes.length) return 'campo';
+            let res = partes[0].charAt(0).toLowerCase() + partes[0].slice(1);
+            for (let i = 1; i < partes.length; i++) {
+                res += partes[i].charAt(0).toUpperCase() + partes[i].slice(1);
+            }
+            if (/^[0-9]/.test(res)) res = '_' + res;
+            if (PALABRAS_RESERVADAS_JAVA.has(res)) res = 'campo' + res.charAt(0).toUpperCase() + res.slice(1);
+            return res;
+        }
+
+        function sanearPaquete(texto) {
+            return String(texto || '').split('.').map(segmento => {
+                let seg = quitarAcentos(segmento).replace(/[^A-Za-z0-9_]/g, '');
+                if (!seg) return '';
+                if (/^[0-9]/.test(seg)) seg = '_' + seg;
+                if (PALABRAS_RESERVADAS_JAVA.has(seg)) seg += '_';
+                return seg;
+            }).filter(Boolean).join('.');
+        }
+
+        function camelToSnake(texto) {
+            return texto
+                .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+                .replace(/([A-Z]+)([A-Z][a-z])/g, '$1_$2')
+                .toLowerCase();
+        }
+
+        function nombreTablaJpa(className) {
+            const base = camelToSnake(className);
+            if (base.endsWith('s')) return base;
+            if (/[aeiou]$/.test(base)) return base + 's';
+            if (/z$/.test(base)) return base.slice(0, -1) + 'ces';
+            return base + 'es';
+        }
+
+        function crearSelect(clase, opciones, valorSeleccionado) {
+            const select = document.createElement('select');
+            select.className = clase;
+            opciones.forEach(op => {
+                const option = document.createElement('option');
+                option.value = op;
+                option.textContent = op;
+                if (op === valorSeleccionado) option.selected = true;
+                select.appendChild(option);
+            });
+            return select;
+        }
+
         function renderizarAtributos(lista) {
             const container = document.getElementById('atributosContainer');
             container.innerHTML = '';
@@ -293,25 +350,38 @@
                 const row = document.createElement('div');
                 row.className = 'flex items-center gap-1.5 bg-zinc-950 border border-zinc-800/80 p-2 rounded-xl';
 
-                let visHtml = `<select onchange="generarJava()" class="vis-select bg-zinc-900 border border-zinc-800 text-amber-400 font-mono text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-emerald-500 shrink-0">`;
-                VISIBILIDADES.forEach(v => {
-                    const selected = (v === attr.visibilidad) ? 'selected' : '';
-                    visHtml += `<option value="${v}" ${selected}>${v}</option>`;
-                });
-                visHtml += `</select>`;
+                const visSelect = crearSelect(
+                    'vis-select bg-zinc-900 border border-zinc-800 text-amber-400 font-mono text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-emerald-500 shrink-0',
+                    VISIBILIDADES, attr.visibilidad
+                );
+                visSelect.setAttribute('aria-label', 'Visibilidad');
+                visSelect.addEventListener('change', generarJava);
 
-                let selectHtml = `<select onchange="generarJava()" class="tipo-select bg-zinc-900 border border-zinc-800 text-emerald-400 font-mono text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-emerald-500 shrink-0">`;
-                TIPOS_JAVA.forEach(t => {
-                    const selected = (t === attr.tipo) ? 'selected' : '';
-                    selectHtml += `<option value="${t}" ${selected}>${t}</option>`;
-                });
-                selectHtml += `</select>`;
+                const tipoSelect = crearSelect(
+                    'tipo-select bg-zinc-900 border border-zinc-800 text-emerald-400 font-mono text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-emerald-500 shrink-0',
+                    TIPOS_JAVA, attr.tipo
+                );
+                tipoSelect.setAttribute('aria-label', 'Tipo de dato');
+                tipoSelect.addEventListener('change', generarJava);
 
-                let inputHtml = `<input type="text" value="${attr.nombre}" placeholder="nombre" oninput="generarJava()" onkeydown="manejarTeclado(event, ${index})" class="nombre-input w-full bg-zinc-900 border border-zinc-800 text-white font-mono text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500">`;
+                const inputNombre = document.createElement('input');
+                inputNombre.type = 'text';
+                inputNombre.className = 'nombre-input w-full bg-zinc-900 border border-zinc-800 text-white font-mono text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-emerald-500';
+                inputNombre.placeholder = 'nombre';
+                inputNombre.value = attr.nombre || '';
+                inputNombre.setAttribute('aria-label', 'Nombre del atributo');
+                inputNombre.addEventListener('input', generarJava);
+                inputNombre.addEventListener('keydown', (e) => manejarTeclado(e, index));
 
-                let deleteHtml = `<button onclick="eliminarAtributo(${index})" class="text-zinc-500 hover:text-rose-400 px-2 py-1 text-xs transition" title="Eliminar atributo">✕</button>`;
+                const btnEliminar = document.createElement('button');
+                btnEliminar.type = 'button';
+                btnEliminar.className = 'text-zinc-500 hover:text-rose-400 px-2 py-1 text-xs transition';
+                btnEliminar.title = 'Eliminar atributo';
+                btnEliminar.setAttribute('aria-label', 'Eliminar atributo');
+                btnEliminar.textContent = '✕';
+                btnEliminar.addEventListener('click', () => eliminarAtributo(index));
 
-                row.innerHTML = visHtml + selectHtml + inputHtml + deleteHtml;
+                row.append(visSelect, tipoSelect, inputNombre, btnEliminar);
                 container.appendChild(row);
             });
             generarJava();
@@ -324,23 +394,35 @@
                 const vis = row.querySelector('.vis-select').value;
                 const tipo = row.querySelector('.tipo-select').value;
                 const nombre = row.querySelector('.nombre-input').value.trim();
-                if (nombre) {
-                    fields.push({ visibilidad: vis, type: tipo, name: nombre });
-                }
+                fields.push({ visibilidad: vis, tipo: tipo, nombre: nombre });
             });
             return fields;
         }
 
+        function obtenerCamposValidos() {
+            const usados = new Set();
+            return obtenerAtributosActuales()
+                .filter(f => f.nombre !== '')
+                .map(f => {
+                    const base = sanearCampo(f.nombre);
+                    let nombre = base;
+                    let n = 2;
+                    while (usados.has(nombre)) {
+                        nombre = base + n;
+                        n++;
+                    }
+                    usados.add(nombre);
+                    return { visibilidad: f.visibilidad, type: f.tipo, name: nombre };
+                });
+        }
+
         function agregarFilaAtributo() {
             const fields = obtenerAtributosActuales();
-            fields.push({ visibilidad: "private", type: "String", nombre: "" });
+            fields.push({ visibilidad: "private", tipo: "String", nombre: "" });
             renderizarAtributos(fields);
-            
             setTimeout(() => {
                 const inputs = document.querySelectorAll('.nombre-input');
-                if (inputs.length > 0) {
-                    inputs[inputs.length - 1].focus();
-                }
+                if (inputs.length > 0) inputs[inputs.length - 1].focus();
             }, 50);
         }
 
@@ -352,14 +434,18 @@
 
         function vaciarAtributos() {
             renderizarAtributos([]);
-            document.getElementById('className').value = 'MiClase';
         }
 
         function manejarTeclado(e, index) {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                agregarFilaAtributo();
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            const inputs = document.querySelectorAll('.nombre-input');
+            if (index < inputs.length - 1) {
+                inputs[index + 1].focus();
+                return;
             }
+            if (!inputs[index].value.trim()) return;
+            agregarFilaAtributo();
         }
 
         function cargarEjemplo() {
@@ -377,10 +463,10 @@
         }
 
         function generarJava() {
-            const rawClassName = document.getElementById('className').value.trim() || 'MiClase';
-            const className = rawClassName.charAt(0).toUpperCase() + rawClassName.slice(1);
-            const packageName = document.getElementById('packageName').value.trim();
-            const fields = obtenerAtributosActuales();
+            const rawClassName = document.getElementById('className').value.trim();
+            const className = sanearClase(rawClassName || 'MiClase');
+            const packageName = sanearPaquete(document.getElementById('packageName').value);
+            const fields = obtenerCamposValidos();
 
             const useJpa = document.getElementById('optJpa').checked;
             const useSerializable = document.getElementById('optSerializable').checked;
@@ -390,9 +476,9 @@
 
             document.getElementById('fileNameLabel').textContent = `${className}.java`;
 
-            let imports = new Set();
+            const imports = new Set();
             if (useSerializable) imports.add('import java.io.Serializable;');
-            if (useEquals) imports.add('import java.util.Objects;');
+            if (useEquals && fields.length > 0) imports.add('import java.util.Objects;');
             if (useJpa) imports.add('import jakarta.persistence.*;');
             if (useLombok) {
                 imports.add('import lombok.Data;');
@@ -403,19 +489,16 @@
                 if (f.type === 'LocalDate') imports.add('import java.time.LocalDate;');
                 if (f.type === 'LocalDateTime') imports.add('import java.time.LocalDateTime;');
                 if (f.type === 'BigDecimal') imports.add('import java.math.BigDecimal;');
+                if (f.type === 'UUID') imports.add('import java.util.UUID;');
                 if (f.type.startsWith('List')) imports.add('import java.util.List;');
             });
 
             let code = '';
-            if (packageName) {
-                code += `package ${packageName};\n\n`;
-            }
-            if (imports.size > 0) {
-                code += Array.from(imports).join('\n') + '\n\n';
-            }
+            if (packageName) code += `package ${packageName};\n\n`;
+            if (imports.size > 0) code += Array.from(imports).sort().join('\n') + '\n\n';
 
             if (useJpa) {
-                code += `@Entity\n@Table(name = "${className.toLowerCase()}s")\n`;
+                code += `@Entity\n@Table(name = "${nombreTablaJpa(className)}")\n`;
             }
             if (useLombok) {
                 code += `@Data\n@NoArgsConstructor\n@AllArgsConstructor\n`;
@@ -424,9 +507,12 @@
             const impl = useSerializable ? ' implements Serializable' : '';
             code += `public class ${className}${impl} {\n\n`;
 
+            let idIndex = fields.findIndex(f => f.name.toLowerCase() === 'id');
+            if (idIndex === -1 && fields.length > 0) idIndex = 0;
+
             fields.forEach((f, idx) => {
                 if (useJpa) {
-                    if (idx === 0 || f.name.toLowerCase() === 'id') {
+                    if (idx === idIndex) {
                         code += `    @Id\n    @GeneratedValue(strategy = GenerationType.IDENTITY)\n`;
                     } else {
                         code += `    @Column(name = "${f.name}")\n`;
@@ -456,13 +542,14 @@
                 });
 
                 if (useEquals && fields.length > 0) {
-                    const first = fields[0].name;
+                    const eqField = fields[idIndex] || fields[0];
                     code += `    @Override\n    public boolean equals(Object o) {\n`;
                     code += `        if (this == o) return true;\n`;
                     code += `        if (o == null || getClass() != o.getClass()) return false;\n`;
                     code += `        ${className} that = (${className}) o;\n`;
-                    code += `        return Objects.equals(${first}, that.${first});\n    }\n\n`;
-                    code += `    @Override\n    public int hashCode() {\n        return Objects.hash(${first});\n    }\n\n`;
+                    code += `        return Objects.equals(${eqField.name}, that.${eqField.name});\n    }\n\n`;
+                    code += `    @Override\n    public int hashCode() {\n`;
+                    code += `        return Objects.hash(${eqField.name});\n    }\n\n`;
                 }
 
                 if (useToString) {
@@ -476,22 +563,15 @@
             document.getElementById('javaOutput').textContent = code;
         }
 
-        function copiarCodigo() {
+        async function copiarCodigo() {
             const code = document.getElementById('javaOutput').textContent;
-            navigator.clipboard.writeText(code);
-            const btn = document.getElementById('btnCopiar');
-            btn.textContent = '¡Copiado! ✓';
-            setTimeout(() => { btn.textContent = 'Copiar código'; }, 1800);
+            await copiarConFeedback(code, document.getElementById('btnCopiar'), '¡Copiado! ✓');
         }
 
         function descargarArchivo() {
             const code = document.getElementById('javaOutput').textContent;
             const fileName = document.getElementById('fileNameLabel').textContent;
-            const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = fileName;
-            link.click();
+            descargarTexto(fileName, code, 'text/plain;charset=utf-8');
         }
 
         renderizarAtributos(atributosIniciales);
